@@ -649,9 +649,9 @@
         ctx.restore();
       }
 
-      // Pooh
+      // Pooh (el tamaño de la barriga baja progresivamente junto con la barra de grasa)
       const isSlow = performance.now() < g1SlowUntil;
-      const fatness = isSlow ? 0.85 : Math.min(0.85, g1Fat / 100);
+      const fatness = Math.min(0.85, g1Fat / 100);
       drawPoohCustom(ctx, pooh1.x, groundY - 22, fatness, pooh1.facing, pooh1.squash, g1Muscle);
       if (g1Diabetes) {
         ctx.font = 'bold 14px Fredoka, sans-serif';
@@ -674,6 +674,19 @@
       const muscleBonus = Math.min(5.5, g1Muscle * 0.45);
       const baseSpeed = 6.2 + muscleBonus;
       const speed = g1Diabetes ? Math.max(1.8, baseSpeed * 0.38) : (isSlow ? Math.max(2.2, baseSpeed * 0.55) : baseSpeed);
+
+      // Decaimiento lento de grasa y azúcar (no se acumulan permanentemente)
+      let hudDirty = false;
+      if (g1Fat > 0) {
+        g1Fat = Math.max(0, g1Fat - 0.06 * dt);
+        hudDirty = true;
+      }
+      if (g1Sugar > 0) {
+        g1Sugar = Math.max(0, g1Sugar - 0.08 * dt);
+        if (g1Diabetes && g1Sugar < 40) g1Diabetes = false;
+        hudDirty = true;
+      }
+      if (hudDirty) updateG1HUD();
 
       if (keys1.left) { pooh1.x -= speed * dt; pooh1.facing = -1; }
       if (keys1.right) { pooh1.x += speed * dt; pooh1.facing = 1; }
