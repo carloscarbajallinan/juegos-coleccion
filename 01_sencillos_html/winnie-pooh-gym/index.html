@@ -952,9 +952,12 @@
     const ARENA_FOOD_POOL = [
       { emoji: '🍗', pts: 20, label: 'Pollo', muscle: 1, fat: 0, sugar: 0 },
       { emoji: '🏋️', pts: 5, label: 'Ejercicio', muscle: 1, fat: 0, sugar: 0 },
-      { emoji: '🍔', pts: 30, label: 'Hamburguesa', muscle: 0, fat: 15, sugar: 0 },
-      { emoji: '🍯', pts: 40, label: 'Miel', muscle: 0, fat: 0, sugar: 35 },
-      { emoji: '🍬', pts: 25, label: 'Caramelo', muscle: 0, fat: 0, sugar: 25 }
+      { emoji: '🍔', pts: 30, label: 'Hamburguesa', muscle: 1, fat: 0, sugar: 0 },
+      { emoji: '🍯', pts: 40, label: 'Miel', muscle: 0, fat: 14, sugar: 18 },
+      { emoji: '🍯', pts: 40, label: 'Miel', muscle: 0, fat: 14, sugar: 18 },
+      { emoji: '🍬', pts: 25, label: 'Caramelo', muscle: 0, fat: 12, sugar: 14 },
+      { emoji: '🍬', pts: 25, label: 'Caramelo', muscle: 0, fat: 12, sugar: 14 },
+      { emoji: '🍬', pts: 25, label: 'Caramelo', muscle: 0, fat: 12, sugar: 14 }
     ];
     const ARENA_ENEMIES = ['⚖️', '🚬', '🌿', '🍺'];
 
@@ -1119,9 +1122,9 @@
         aCtx.fillText(e.emoji, e.x, e.y);
       }
 
-      // Pooh
+      // Pooh (barriga sigue el nivel de grasa de forma progresiva)
       const isSlow = performance.now() < g3SlowUntil;
-      const fatness = isSlow ? 0.85 : Math.min(0.85, g3Fat / 100);
+      const fatness = Math.min(0.85, g3Fat / 100);
       drawPoohCustom(aCtx, aPlayer.x, aPlayer.y, fatness, aPlayer.facing, 1, g3Muscle);
       if (g3Diabetes) {
         aCtx.font = 'bold 13px Fredoka, sans-serif';
@@ -1145,10 +1148,24 @@
       if (mx !== 0) aPlayer.facing = mx > 0 ? 1 : -1;
 
       const isSlow = now < g3SlowUntil;
-      const fatness = isSlow ? 0.85 : Math.min(0.85, g3Fat / 100);
-      const muscleBonus = Math.min(4.0, g3Muscle * 0.35);
+      const fatness = Math.min(0.85, g3Fat / 100);
+      // Aumento de velocidad constante con cada proteína/ejercicio (sin tope)
+      const muscleBonus = g3Muscle * 0.30;
       const baseSpeed = 4.6 + muscleBonus;
-      let speed = g3Diabetes ? Math.max(1.6, baseSpeed * 0.38) : (isSlow ? Math.max(2.0, baseSpeed * 0.55) : baseSpeed);
+      let speed = g3Diabetes ? Math.max(2.0, baseSpeed * 0.50) : (isSlow ? Math.max(2.5, baseSpeed * 0.72) : baseSpeed);
+
+      // Decaimiento progresivo de grasa y azúcar en Modo Snake
+      let hudDirty3 = false;
+      if (g3Fat > 0) {
+        g3Fat = Math.max(0, g3Fat - 0.06 * dt);
+        hudDirty3 = true;
+      }
+      if (g3Sugar > 0) {
+        g3Sugar = Math.max(0, g3Sugar - 0.08 * dt);
+        if (g3Diabetes && g3Sugar < 40) g3Diabetes = false;
+        hudDirty3 = true;
+      }
+      if (hudDirty3) updateG3HUD();
       if (aPlayer.dashTimer > 0) {
         speed *= 2.8;
         aPlayer.dashTimer -= dt;
@@ -1180,12 +1197,12 @@
         const f = aFood[i];
         if (Math.hypot(f.x - aPlayer.x, f.y - aPlayer.y) < 34 + fatness * 14) {
           g3Score += f.pts;
-          if (f.label === 'Ejercicio' || f.label === 'Pollo') {
-            g3Muscle += f.muscle || 1;
+          if (f.muscle) {
+            g3Muscle += f.muscle;
           }
           if (f.fat) {
             g3Fat = Math.min(100, g3Fat + f.fat);
-            g3SlowUntil = now + 2000;
+            g3SlowUntil = now + 1200;
           }
           if (f.sugar) {
             g3Sugar = Math.min(100, g3Sugar + f.sugar);
