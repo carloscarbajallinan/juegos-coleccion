@@ -1,0 +1,11 @@
+# Core dependencies (Mundos 1 a 4 funcionan con la biblioteca estándar de Python + CustomTkinter)
+customtkinter>=5.2.0
+darkdetect>=0.8.0
+
+# Dependencies para Mundos 5 a 10 (Analítica y Data Science)
+numpy>=1.24.0
+pandas>=2.0.0
+scikit-learn>=1.3.0
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+pyarrow>=14.0.0

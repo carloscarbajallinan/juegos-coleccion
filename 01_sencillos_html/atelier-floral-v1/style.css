@@ -1,0 +1,802 @@
+/* Atelier Floral - Editor Espacioso con Scroll Vertical y Botón Compacto */
+:root {
+  --bg-atelier: #f6f3ed;
+  --bg-card: rgba(255, 255, 255, 0.88);
+  --bg-drawer: #ffffff;
+  --text-primary: #2b2e2a;
+  --text-muted: #757c74;
+  --accent-terracotta: #c67a5f;
+  --accent-sage: #5b7858;
+  --accent-rose: #d48b8b;
+  --accent-gold: #cfa54f;
+  --accent-red: #c02b2b;
+  --border-subtle: rgba(43, 46, 42, 0.08);
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.04);
+  --shadow-floating: 0 14px 40px rgba(35, 38, 34, 0.14);
+  --radius-pill: 9999px;
+  --radius-card: 20px;
+  --transition-smooth: all 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body, html {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  color: var(--text-primary);
+  background-color: var(--bg-atelier);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.atelier-app {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  position: relative;
+}
+
+/* ===============================
+   1. BARRA SUPERIOR
+   =============================== */
+.app-header {
+  height: 60px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(246, 243, 237, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-subtle);
+  z-index: 50;
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-sub {
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-sage);
+  font-weight: 600;
+}
+
+.brand-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  line-height: 1.05;
+}
+
+.header-phase-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.04);
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+}
+
+.phase-step {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: var(--transition-smooth);
+}
+
+.phase-step.active {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.phase-arrow {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-icon, .btn-primary, .btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: var(--transition-smooth);
+}
+
+.btn-icon {
+  background: white;
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.btn-icon:hover {
+  background: #fdfdfd;
+  border-color: rgba(43, 46, 42, 0.2);
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: var(--text-primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: #151715;
+  transform: translateY(-1px);
+}
+
+/* ===============================
+   2. LIENZO CON SCROLL VERTICAL ESPACIOSO
+   =============================== */
+.workspace-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+/* El escenario ahora permite scroll vertical suave para ver todo el ramo */
+.canvas-stage {
+  flex: 1;
+  position: relative;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(43, 46, 42, 0.25) transparent;
+}
+
+.canvas-stage::-webkit-scrollbar {
+  width: 6px;
+}
+
+.canvas-stage::-webkit-scrollbar-thumb {
+  background: rgba(43, 46, 42, 0.2);
+  border-radius: 4px;
+}
+
+/* Lienzo amplio de 980px de altura para acomodar cúpula completa, ramo y mesa */
+.stage-scroll-canvas {
+  width: 100%;
+  min-height: 980px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 30px 0 100px 0;
+}
+
+.canvas-background-glow {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.96) 0%, rgba(246, 243, 237, 0) 72%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.table-surface {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(180deg, #e3dcce 0%, #d5cdbd 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.03);
+  z-index: 2;
+}
+
+/* CONTENEDOR UNIFICADO DEL RAMO (Editor Ampliado: 600px x 800px) */
+.bouquet-stage-center {
+  position: relative;
+  margin-top: 20px;
+  width: 600px;
+  height: 800px;
+  transform-origin: center center;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.canvas-stage.stage-zoom .bouquet-stage-center {
+  transform: scale(1.15);
+}
+
+.canvas-stage.stage-wide .bouquet-stage-center {
+  transform: scale(0.92);
+}
+
+/* Guía de la Cúpula Floral: 100% visible en la parte superior del editor */
+.bouquet-dome-guide {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 440px;
+  height: 380px;
+  pointer-events: none;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  opacity: 0.45;
+  transition: opacity 0.3s ease;
+}
+
+.dome-circle {
+  width: 100%;
+  height: 100%;
+  border: 2px dashed #92a090;
+  border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0%, rgba(200, 215, 195, 0.06) 70%);
+}
+
+.dome-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--accent-sage);
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+/* Capas del ramo en sistema sandwich auto-adaptativo */
+.wrap-layer {
+  position: absolute;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  transform: translateX(-50%);
+  transition: opacity 0.35s ease, transform 0.35s ease, width 0.3s ease, height 0.3s ease, top 0.3s ease, left 0.3s ease;
+}
+
+.wrap-layer svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Capa Trasera: al fondo detrás de todas las flores */
+.wrap-back {
+  z-index: 4;
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.08));
+}
+
+.stems-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.layer-back {
+  z-index: 6;
+}
+
+.layer-front {
+  z-index: 8;
+}
+
+/* Zona Frontal: cubre el 100% de los tallos */
+.wrap-front {
+  z-index: 15;
+  filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.18));
+}
+
+.wrap-hidden {
+  opacity: 0;
+  transform: translateX(-50%) translateY(25px) scale(0.96);
+  pointer-events: none;
+}
+
+.wrap-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+/* Flores colocadas */
+.placed-stem {
+  position: absolute;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  transform-origin: 50% 30%;
+  transition: filter 0.2s ease, outline 0.15s ease;
+  will-change: transform, left, top;
+}
+
+.placed-stem.dragging {
+  cursor: grabbing !important;
+  opacity: 0.95;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.28)) !important;
+  z-index: 999 !important;
+}
+
+.placed-stem.selected {
+  outline: 2px dashed var(--accent-sage);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.placed-stem svg {
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.1));
+}
+
+/* BOTÓN FLOTANTE COMPACTO Y ELEGANTE */
+.phase-action-bar {
+  position: fixed;
+  bottom: 132px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 45;
+  pointer-events: auto;
+}
+
+.btn-wrap-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--text-primary);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 7px 15px; /* Tamaño reducido y discreto */
+  border-radius: var(--radius-pill);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  transition: var(--transition-smooth);
+}
+
+.btn-wrap-action:hover {
+  background: #141714;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+}
+
+.btn-wrap-action.in-wrap-mode {
+  background: #ffffff;
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+
+.btn-wrap-action.in-wrap-mode:hover {
+  background: #f9f9f9;
+}
+
+.btn-wrap-icon {
+  font-size: 0.95rem;
+}
+
+/* Indicador de ayuda cuando está vacío */
+.empty-hint {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+  z-index: 8;
+  max-width: 380px;
+  padding: 8px 18px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(6px);
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  transition: opacity 0.4s ease;
+}
+
+.empty-hint p {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* Inspector flotante */
+.item-inspector {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  animation: fadeIn 0.2s ease;
+}
+
+.inspector-pill {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 5px 9px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-floating);
+  border: 1px solid var(--border-subtle);
+}
+
+.insp-btn {
+  background: transparent;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.insp-btn:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.insp-btn.delete-btn {
+  color: #cf3b3b;
+}
+
+.insp-btn.delete-btn:hover {
+  background: rgba(207, 59, 59, 0.1);
+}
+
+.insp-divider {
+  width: 1px;
+  height: 16px;
+  background: rgba(0, 0, 0, 0.1);
+  margin: 0 4px;
+}
+
+/* ===============================
+   3. MENÚ CATÁLOGO INFERIOR COMPACTO
+   =============================== */
+.catalog-drawer {
+  background: var(--bg-drawer);
+  border-top: 1px solid var(--border-subtle);
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.04);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.drawer-header {
+  padding: 8px 20px 0 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.tabs-nav {
+  display: inline-flex;
+  background: rgba(0, 0, 0, 0.04);
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  gap: 3px;
+}
+
+.tab-btn {
+  background: transparent;
+  border: none;
+  padding: 6px 15px;
+  border-radius: var(--radius-pill);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tab-btn.active {
+  background: #ffffff;
+  color: var(--text-primary);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  font-weight: 600;
+}
+
+.drawer-body {
+  height: 125px; /* Más compacto para ceder espacio al editor */
+  padding: 8px 20px 12px 20px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.drawer-body::-webkit-scrollbar {
+  height: 4px;
+}
+
+.drawer-body::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+}
+
+.palette-grid {
+  display: none;
+  height: 100%;
+  gap: 12px;
+  align-items: center;
+}
+
+.palette-grid.active {
+  display: flex;
+}
+
+#palette-wraps.active {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6px;
+}
+
+.subfilter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 8px;
+}
+
+.filter-instruction {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.filter-chips-group {
+  display: flex;
+  gap: 5px;
+}
+
+.filter-chip {
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid transparent;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.filter-chip:hover {
+  background: rgba(0, 0, 0, 0.08);
+  color: var(--text-primary);
+}
+
+.filter-chip.active {
+  background: var(--text-primary);
+  color: #ffffff;
+}
+
+.vases-cards-scroll {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.catalog-item-card {
+  flex: 0 0 auto;
+  width: 90px;
+  height: 102px;
+  background: #fbf9f5;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 4px;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: var(--transition-smooth);
+  position: relative;
+}
+
+.catalog-item-card:hover {
+  background: #ffffff;
+  border-color: var(--accent-sage);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.06);
+}
+
+.catalog-item-card.active-vase {
+  border: 2px solid var(--accent-terracotta);
+  background: #fff8f5;
+}
+
+.card-badge {
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  font-size: 0.52rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--text-muted);
+}
+
+.card-preview {
+  width: 54px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-preview svg {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.card-title {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+/* ===============================
+   4. MODAL DE FOTO
+   =============================== */
+.snapshot-modal {
+  margin: auto;
+  border: none;
+  border-radius: var(--radius-card);
+  background: transparent;
+  padding: 0;
+  box-shadow: var(--shadow-floating);
+  max-width: 90vw;
+  max-height: 90vh;
+}
+
+.snapshot-modal::backdrop {
+  background: rgba(30, 32, 30, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.modal-card {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: var(--radius-card);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal-card h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.7rem;
+  color: var(--text-primary);
+}
+
+.modal-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: -4px;
+  margin-bottom: 6px;
+}
+
+.snapshot-preview-box {
+  width: 320px;
+  height: 380px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-atelier);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.snapshot-preview-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translate(-50%, -6px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@media (max-width: 720px) {
+  .brand-title {
+    font-size: 1.25rem;
+  }
+  .header-phase-indicator {
+    display: none;
+  }
+  .btn-text {
+    display: none;
+  }
+  .tabs-nav {
+    width: 100%;
+    justify-content: space-around;
+  }
+  .tab-btn {
+    padding: 5px 8px;
+    font-size: 0.7rem;
+  }
+  .drawer-body {
+    height: 115px;
+    padding: 6px 12px;
+  }
+  .bouquet-stage-center {
+    width: 95vw;
+  }
+}

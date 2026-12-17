@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Winnie Pooh: Gym & Food Games</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Fredoka', 'sans-serif'] },
+          colors: {
+            cream: '#FFF8E7',
+            creamDark: '#F3E5C8',
+            honey: '#F5B700',
+            honeyDark: '#D49A00',
+            poohRed: '#D93829',
+            forest: '#2E7D32',
+            bark: '#4A321F',
+            barkLight: '#7A5638'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background: linear-gradient(180deg, #FFF8E7 0%, #FDECC8 100%);
+      color: #4A321F;
+      font-family: 'Fredoka', sans-serif;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn-storybook {
+      box-shadow: 0 4px 0 #4A321F;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .btn-storybook:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #4A321F;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .tab-active {
+      background-color: #D93829;
+      color: #FFF8E7;
+    }
+    .tab-inactive {
+      background-color: #FFF8E7;
+      color: #4A321F;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center p-3 sm:p-5">
+
+  <!-- ENCABEZADO -->
+  <header class="w-full max-w-4xl text-center mb-4">
+    <div class="inline-flex items-center gap-2 bg-honey border-3 border-bark px-4 py-1.5 rounded-full shadow mb-2">
+      <span class="text-xl">🍯</span>
+      <span class="font-bold text-bark text-sm sm:text-base tracking-wide">BOSQUE DE LOS CIEN ACRES • GYM</span>
+      <span class="text-xl">🏋️</span>
+    </div>
+    <h1 class="text-2xl sm:text-4xl font-bold text-bark">Winnie Pooh: Día de Volumen</h1>
+    <p class="text-barkLight text-xs sm:text-sm mt-1">Edición Especial de Cumpleaños • 3 Minijuegos</p>
+  </header>
+
+  <!-- NAVEGACIÓN DE PESTAÑAS -->
+  <nav class="w-full max-w-4xl flex flex-wrap justify-center gap-2 mb-4">
+    <button id="tabBtn1" onclick="switchTab(1)"
+      class="btn-storybook tab-active font-bold text-xs sm:text-sm px-4 py-2 rounded-2xl border-2 border-bark">
+      1. Día de Volumen
+    </button>
+    <button id="tabBtn2" onclick="switchTab(2)"
+      class="btn-storybook tab-inactive font-bold text-xs sm:text-sm px-4 py-2 rounded-2xl border-2 border-bark">
+      2. Hip Thrust PR
+    </button>
+    <button id="tabBtn3" onclick="switchTab(3)"
+      class="btn-storybook tab-inactive font-bold text-xs sm:text-sm px-4 py-2 rounded-2xl border-2 border-bark">
+      3. Modo Snake / Arena
+    </button>
+    <button id="tabBtn4" onclick="switchTab(4)"
+      class="btn-storybook tab-inactive font-bold text-xs sm:text-sm px-4 py-2 rounded-2xl border-2 border-bark">
+      4. Mensaje
+    </button>
+  </nav>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="w-full max-w-4xl">
+
+    <!-- =================================================================== -->
+    <!-- JUEGO 1: DÍA DE VOLUMEN (ARCADE CATCH)                              -->
+    <!-- =================================================================== -->
+    <section id="sectionGame1" class="bg-white/85 backdrop-blur border-4 border-bark rounded-3xl p-3 sm:p-5 shadow-xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="bg-cream border-2 border-bark rounded-2xl px-3 py-1">
+            <span class="text-[10px] uppercase tracking-wider text-barkLight block leading-none">Puntaje</span>
+            <span id="g1Score" class="font-bold text-base sm:text-lg leading-tight">0</span>
+          </div>
+          <div class="bg-cream border-2 border-bark rounded-2xl px-3 py-1">
+            <span class="text-[10px] uppercase tracking-wider text-barkLight block leading-none">Peso</span>
+            <span id="g1Weight" class="font-bold text-base sm:text-lg leading-tight">10 kg</span>
+          </div>
+          <div class="bg-cream border-2 border-bark rounded-2xl px-3 py-1">
+            <span class="text-[10px] uppercase tracking-wider text-barkLight block leading-none">Músculo</span>
+            <span id="g1Muscle" class="font-bold text-base sm:text-lg leading-tight">0 💪</span>
+          </div>
+          <div class="bg-cream border-2 border-bark rounded-2xl px-3 py-1">
+            <span class="text-[10px] uppercase tracking-wider text-barkLight block leading-none">Vidas</span>
+            <span id="g1Lives" class="text-base sm:text-lg leading-tight">❤️❤️❤️</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <select id="g1Difficulty" class="bg-cream border-2 border-bark rounded-xl px-2 py-1.5 text-xs sm:text-sm font-bold text-bark">
+            <option value="easy">Fácil</option>
+            <option value="normal" selected>Normal</option>
+            <option value="extreme">Extremo</option>
+          </select>
+          <button onclick="startGame1()" class="btn-storybook bg-forest hover:bg-green-700 text-white font-bold text-xs sm:text-sm px-4 py-1.5 rounded-xl border-2 border-bark">
+            Jugar / Reiniciar
+          </button>
+        </div>
+      </div>
+
+      <p class="text-[11px] sm:text-xs text-barkLight mb-2 text-center">
+        Positivos: 🍗 Pollo (+20, músculo), 🏋️ Ejercicio (+5, velocidad), 🍔 (+30, +15 grasa), 🍯 Miel (+40, +35 azúcar), 🍬 Caramelo (+25, +25 azúcar).
+        Enemigos: ⚖️ Balanza, 🚬 Cigarro, 🌿 Marihuana, 🍺 Alcohol.
+      </p>
+
+      <!-- Barras de Grasa, Músculo y Azúcar (Juego 1) -->
+      <div class="grid grid-cols-3 gap-2 mb-3 text-[11px] font-bold">
+        <div>
+          <div class="flex justify-between"><span>Grasa</span><span id="g1FatVal">0%</span></div>
+          <div class="w-full h-2.5 bg-creamDark border border-bark rounded-full overflow-hidden"><div id="g1FatBar" class="h-full bg-amber-500 w-0"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between"><span>Músculo</span><span id="g1MuscleVal">0%</span></div>
+          <div class="w-full h-2.5 bg-creamDark border border-bark rounded-full overflow-hidden"><div id="g1MuscleBar" class="h-full bg-poohRed w-0"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between"><span>Azúcar</span><span id="g1SugarVal">0%</span></div>
+          <div class="w-full h-2.5 bg-creamDark border border-bark rounded-full overflow-hidden"><div id="g1SugarBar" class="h-full bg-purple-500 w-0"></div></div>
+        </div>
+      </div>
+
+      <div class="relative w-full h-[360px] sm:h-[420px] rounded-2xl overflow-hidden border-4 border-bark bg-sky-200">
+        <canvas id="catchCanvas"></canvas>
+      </div>
+
+      <!-- Controles táctiles Juego 1 -->
+      <div class="flex justify-center gap-4 mt-3 sm:hidden">
+        <button id="g1BtnLeft" class="btn-storybook bg-cream font-bold text-xl px-8 py-3 rounded-2xl border-2 border-bark">⬅️</button>
+        <button id="g1BtnRight" class="btn-storybook bg-cream font-bold text-xl px-8 py-3 rounded-2xl border-2 border-bark">➡️</button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- JUEGO 2: HIP THRUST PR CHALLENGE (PERSPECTIVA FRONTAL)              -->
+    <!-- =================================================================== -->
+    <section id="sectionGame2" class="hidden bg-white/85 backdrop-blur border-4 border-bark rounded-3xl p-3 sm:p-5 shadow-xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="bg-cream border-2 border-bark rounded-2xl px-3 py-1">
+            <span class="text-[10px] uppercase tracking-wider text-barkLight block leading-none">Tiempo</span>
+            <span id="g2Timer" class="font-bold text-base sm:text-lg leading-tight">25s</span>
+          </div>
+          <div class="bg-cream border-2 border-bark rounded-2xl px-3 py-1">
+            <span class="text-[10px] uppercase tracking-wider text-barkLight block leading-none">Reps</span>
+            <span class="font-bold text-base sm:text-lg leading-tight"><span id="htReps">0</span>/5</span>
+          </div>
+          <div class="bg-cream border-2 border-bark rounded-2xl px-3 py-1">
+            <span class="text-[10px] uppercase tracking-wider text-barkLight block leading-none">Peso Total</span>
+            <span id="htTotalWeight" class="font-bold text-base sm:text-lg leading-tight">225 lb</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <select id="g2Difficulty" class="bg-cream border-2 border-bark rounded-xl px-2 py-1.5 text-xs sm:text-sm font-bold text-bark">
+            <option value="easy">Fácil</option>
+            <option value="normal" selected>Normal</option>
+            <option value="extreme">Extremo</option>
+          </select>
+          <button id="g2StartBtn" onclick="startGame2()" class="btn-storybook bg-forest hover:bg-green-700 text-white font-bold text-xs sm:text-sm px-4 py-1.5 rounded-xl border-2 border-bark">
+            ¡Iniciar Serie!
+          </button>
+        </div>
+      </div>
+
+      <!-- Selector de discos de 45 lb -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-3 bg-creamDark/60 border-2 border-bark rounded-2xl p-2.5">
+        <span class="text-xs sm:text-sm font-bold">Discos de 45 lb por lado:</span>
+        <div class="flex items-center gap-2">
+          <button onclick="adjustPlates(-1)" class="btn-storybook bg-cream font-bold px-3 py-1 rounded-xl border-2 border-bark">−</button>
+          <span id="htPlatesCount" class="font-bold text-lg w-6 text-center">2</span>
+          <button onclick="adjustPlates(1)" class="btn-storybook bg-cream font-bold px-3 py-1 rounded-xl border-2 border-bark">+</button>
+        </div>
+      </div>
+
+      <!-- Escena SVG Frontal de Winnie Pooh haciendo Hip Thrust -->
+      <div class="relative w-full max-w-lg mx-auto bg-gradient-to-b from-sky-100 to-creamDark border-4 border-bark rounded-2xl p-2 overflow-hidden">
+        <div id="htLockoutBanner" class="hidden absolute top-3 left-1/2 -translate-x-1/2 bg-forest text-white font-bold px-4 py-1 rounded-full border-2 border-bark text-sm z-10 shadow">
+          ✅ ¡BLOQUEO! +1 REP
+        </div>
+        <svg viewBox="0 0 320 220" class="w-full h-auto block">
+          <!-- Suelo -->
+          <rect x="0" y="185" width="320" height="35" fill="#C8A97E" />
+          <line x1="0" y1="185" x2="320" y2="185" stroke="#4A321F" stroke-width="3" />
+
+          <!-- Banco de gimnasio (fijo detrás de Pooh) -->
+          <rect x="85" y="96" width="150" height="26" rx="8" fill="#374151" stroke="#1F2937" stroke-width="3" />
+          <rect x="98" y="122" width="14" height="63" fill="#1F2937" />
+          <rect x="208" y="122" width="14" height="63" fill="#1F2937" />
+
+          <!-- Cabeza de Winnie Pooh (FIJA en el banco) -->
+          <g id="htHeadGroup">
+            <!-- Orejas -->
+            <circle cx="132" cy="52" r="13" fill="#F5B700" stroke="#4A321F" stroke-width="3" />
+            <circle cx="188" cy="52" r="13" fill="#F5B700" stroke="#4A321F" stroke-width="3" />
+            <!-- Cabeza -->
+            <circle cx="160" cy="76" r="28" fill="#F5B700" stroke="#4A321F" stroke-width="3" />
+            <!-- Banda de sudor -->
+            <rect x="133" y="59" width="54" height="9" rx="4" fill="#D93829" stroke="#4A321F" stroke-width="2" />
+            <!-- Ojos -->
+            <circle cx="149" cy="74" r="3" fill="#4A321F" />
+            <circle cx="171" cy="74" r="3" fill="#4A321F" />
+            <!-- Nariz y sonrisa -->
+            <ellipse cx="160" cy="83" rx="6" ry="4" fill="#4A321F" />
+            <path d="M 150 91 Q 160 98 170 91" fill="none" stroke="#4A321F" stroke-width="2.5" stroke-linecap="round" />
+          </g>
+
+          <!-- Piernas y pies (se elevan parcialmente con la cadera) -->
+          <g id="htLegsGroup" style="transition: transform 0.08s ease-out;">
+            <ellipse cx="132" cy="176" rx="16" ry="11" fill="#F5B700" stroke="#4A321F" stroke-width="3" />
+            <ellipse cx="188" cy="176" rx="16" ry="11" fill="#F5B700" stroke="#4A321F" stroke-width="3" />
+            <rect x="122" y="138" width="22" height="36" rx="10" fill="#F5B700" stroke="#4A321F" stroke-width="3" />
+            <rect x="176" y="138" width="22" height="36" rx="10" fill="#F5B700" stroke="#4A321F" stroke-width="3" />
+          </g>
+
+          <!-- Cadera, Camiseta Roja y Barra Olímpica (SUBEN Y BAJAN) -->
+          <g id="htHipAndBarGroup" style="transition: transform 0.08s ease-out;">
+            <!-- Torso / camiseta roja -->
+            <ellipse cx="160" cy="134" rx="44" ry="26" fill="#D93829" stroke="#4A321F" stroke-width="3" />
+            <!-- Barriga amarilla -->
+            <ellipse cx="160" cy="144" rx="32" ry="16" fill="#F5B700" stroke="#4A321F" stroke-width="2.5" />
+            <!-- Barra olímpica -->
+            <rect x="42" y="137" width="236" height="8" rx="4" fill="#9CA3AF" stroke="#374151" stroke-width="2" />
+            <!-- Discos de 45 lb (izquierda y derecha) -->
+            <g id="htSvgPlatesLeft"></g>
+            <g id="htSvgPlatesRight"></g>
+            <!-- Manitas sosteniendo la barra -->
+            <circle cx="118" cy="141" r="9" fill="#F5B700" stroke="#4A321F" stroke-width="2.5" />
+            <circle cx="202" cy="141" r="9" fill="#F5B700" stroke="#4A321F" stroke-width="2.5" />
+            <!-- Etiqueta de peso -->
+            <text id="htSvgBarLabel" x="160" y="128" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFF8E7">225 lb</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Barra de elevación -->
+      <div class="mt-3 max-w-lg mx-auto">
+        <div class="flex justify-between text-xs font-bold mb-1">
+          <span>Altura del empuje</span>
+          <span id="htHeightPercent">0%</span>
+        </div>
+        <div class="w-full h-4 bg-creamDark border-2 border-bark rounded-full overflow-hidden">
+          <div id="htHeightBar" class="h-full bg-honey w-0 transition-all duration-75"></div>
+        </div>
+      </div>
+
+      <!-- Botones de acción Juego 2 -->
+      <div class="flex flex-wrap justify-center gap-3 mt-4">
+        <button onclick="doHipThrust()"
+          class="btn-storybook w-full sm:w-auto bg-honey hover:bg-honeyDark text-bark font-bold text-lg px-10 py-3.5 rounded-2xl border-3 border-bark">
+          💪 ¡EMPUJAR! (Clic o Espacio)
+        </button>
+        <button id="g2HoneyBtn" onclick="giveHoneyG2()"
+          class="btn-storybook w-full sm:w-auto bg-amber-300 hover:bg-amber-400 text-bark font-bold text-base px-6 py-3.5 rounded-2xl border-2 border-bark">
+          🍯 Darle Miel (5/5 • x2)
+        </button>
+      </div>
+      <div id="g2HoneyStatus" class="text-center text-sm font-bold text-honeyDark mt-2 hidden">
+        ⚡ ¡Modo Miel x2 ACTIVO: <span id="g2HoneyTimer">5</span>s!
+      </div>
+      <div id="g2DiabetesStatus" class="text-center text-sm font-bold text-poohRed mt-1 hidden">
+        🚨 ¡DIABETES! Fuerza reducida por <span id="g2DiabetesTimer">2</span>s
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- JUEGO 3: MODO SNAKE / ARENA (BOSQUE DE LOS CIEN ACRES)              -->
+    <!-- =================================================================== -->
+    <section id="sectionGame3" class="hidden bg-white/85 backdrop-blur border-4 border-bark rounded-3xl p-3 sm:p-5 shadow-xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="bg-cream border-2 border-bark rounded-2xl px-3 py-1">
+            <span class="text-[10px] uppercase tracking-wider text-barkLight block leading-none">Peso</span>
+            <span id="g3Score" class="font-bold text-base sm:text-lg leading-tight">10 kg</span>
+          </div>
+          <div class="bg-cream border-2 border-bark rounded-2xl px-3 py-1">
+            <span class="text-[10px] uppercase tracking-wider text-barkLight block leading-none">Músculo</span>
+            <span id="g3Muscle" class="font-bold text-base sm:text-lg leading-tight">0 💪</span>
+          </div>
+          <div class="bg-cream border-2 border-bark rounded-2xl px-3 py-1">
+            <span class="text-[10px] uppercase tracking-wider text-barkLight block leading-none">Nivel</span>
+            <span id="g3Level" class="font-bold text-base sm:text-lg leading-tight">1</span>
+          </div>
+          <div class="bg-cream border-2 border-bark rounded-2xl px-3 py-1">
+            <span class="text-[10px] uppercase tracking-wider text-barkLight block leading-none">Vidas</span>
+            <span id="g3Lives" class="text-base sm:text-lg leading-tight">❤️❤️❤️</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <select id="g3Difficulty" class="bg-cream border-2 border-bark rounded-xl px-2 py-1.5 text-xs sm:text-sm font-bold text-bark">
+            <option value="easy">Fácil</option>
+            <option value="normal" selected>Normal</option>
+            <option value="extreme">Extremo</option>
+          </select>
+          <button onclick="startGame3()" class="btn-storybook bg-forest hover:bg-green-700 text-white font-bold text-xs sm:text-sm px-4 py-1.5 rounded-xl border-2 border-bark">
+            Jugar / Reiniciar
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-barkLight mb-2">
+        <span>Muévete con <strong>Flechas / WASD</strong>. Pulsa <strong>Espacio</strong> para <strong>DASH</strong>.</span>
+        <span class="font-bold text-bark">Dash: <span id="g3DashStatus" class="text-forest">LISTO ⚡</span></span>
+      </div>
+
+      <!-- Barras de Grasa, Músculo y Azúcar (Juego 3) -->
+      <div class="grid grid-cols-3 gap-2 mb-3 text-[11px] font-bold">
+        <div>
+          <div class="flex justify-between"><span>Grasa</span><span id="g3FatVal">0%</span></div>
+          <div class="w-full h-2.5 bg-creamDark border border-bark rounded-full overflow-hidden"><div id="g3FatBar" class="h-full bg-amber-500 w-0"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between"><span>Músculo</span><span id="g3MuscleVal">0%</span></div>
+          <div class="w-full h-2.5 bg-creamDark border border-bark rounded-full overflow-hidden"><div id="g3MuscleBar" class="h-full bg-poohRed w-0"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between"><span>Azúcar</span><span id="g3SugarVal">0%</span></div>
+          <div class="w-full h-2.5 bg-creamDark border border-bark rounded-full overflow-hidden"><div id="g3SugarBar" class="h-full bg-purple-500 w-0"></div></div>
+        </div>
+      </div>
+
+      <div class="relative w-full h-[360px] sm:h-[420px] rounded-2xl overflow-hidden border-4 border-bark bg-emerald-200">
+        <canvas id="arenaCanvas"></canvas>
+      </div>
+
+      <!-- Controles táctiles D-Pad + Dash (móvil) -->
+      <div class="flex items-center justify-between mt-3 sm:hidden px-2">
+        <div class="grid grid-cols-3 gap-1">
+          <div></div>
+          <button id="dpadUp" class="btn-storybook bg-cream font-bold p-3 rounded-xl border-2 border-bark">⬆️</button>
+          <div></div>
+          <button id="dpadLeft" class="btn-storybook bg-cream font-bold p-3 rounded-xl border-2 border-bark">⬅️</button>
+          <button id="dpadDown" class="btn-storybook bg-cream font-bold p-3 rounded-xl border-2 border-bark">⬇️</button>
+          <button id="dpadRight" class="btn-storybook bg-cream font-bold p-3 rounded-xl border-2 border-bark">➡️</button>
+        </div>
+        <button id="btnDashMobile" onclick="triggerDash()" class="btn-storybook bg-honey font-bold px-6 py-5 rounded-2xl border-2 border-bark">
+          ⚡ DASH
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PESTAÑA 4: MENSAJE DE CUMPLEAÑOS                                    -->
+    <!-- =================================================================== -->
+    <section id="sectionGame4" class="hidden bg-white/90 backdrop-blur border-4 border-bark rounded-3xl p-5 sm:p-8 shadow-xl">
+      <div class="max-w-xl mx-auto text-center">
+        <div class="text-5xl mb-3">🎂🍯💛</div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-bark mb-4">¡Feliz Cumpleaños!</h2>
+        <div class="bg-cream border-3 border-bark rounded-2xl p-5 sm:p-6 text-left space-y-3 text-bark text-sm sm:text-base leading-relaxed shadow-inner">
+          <p>
+            Espero que te diviertas con este pequeño regalo del <strong>Bosque de los Cien Acres</strong>. Más allá de los tarros de miel, las mancuernas y los memes del gimnasio, quería desearte un muy feliz cumpleaños.
+          </p>
+          <p>
+            Y hablando en serio: <strong>no te enfoques ni te preocupes tanto por si estás gorda o no</strong>, porque estás súper bien así como estás. No te rayes pensando en eso ni te exijas de más.
+          </p>
+          <p>
+            Lo más importante es que <strong>disfrutes el proceso</strong>, te esfuerces a tu ritmo y sigas adelante con calma. Si eres constante, los resultados llegan solos... pero sobre todo, disfruta la vida, come rico sin culpa y celebra este nuevo año.
+          </p>
+          <p class="text-right font-bold text-honeyDark pt-2">
+            ¡Disfruta tu día al máximo! 🐻
+          </p>
+        </div>
+        <button onclick="switchTab(1)" class="btn-storybook mt-5 bg-honey hover:bg-honeyDark text-bark font-bold text-sm px-6 py-2.5 rounded-2xl border-2 border-bark">
+          Volver a los juegos
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL DE RESULTADO -->
+  <div id="resultModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+    <div class="bg-cream border-4 border-bark rounded-3xl p-6 max-w-sm w-full text-center shadow-2xl">
+      <div id="modalEmoji" class="text-5xl mb-2">🎉</div>
+      <h2 id="modalTitle" class="text-2xl font-bold text-bark mb-2">¡Resultado!</h2>
+      <p id="modalText" class="text-barkLight text-sm mb-5"></p>
+      <button onclick="closeModal()" class="btn-storybook bg-honey hover:bg-honeyDark text-bark font-bold px-8 py-2.5 rounded-2xl border-2 border-bark">
+        ¡Continuar!
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // =====================================================================
+    // UTILIDADES GENERALES Y NAVEGACIÓN
+    // =====================================================================
+    let activeTab = 1;
+
+    function switchTab(tab) {
+      activeTab = tab;
+      [1, 2, 3, 4].forEach(n => {
+        document.getElementById('sectionGame' + n).classList.toggle('hidden', n !== tab);
+        const btn = document.getElementById('tabBtn' + n);
+        if (n === tab) {
+          btn.classList.add('tab-active');
+          btn.classList.remove('tab-inactive');
+        } else {
+          btn.classList.remove('tab-active');
+          btn.classList.add('tab-inactive');
+        }
+      });
+      if (tab === 1) resizeCatchCanvas();
+      if (tab === 2) renderPlates();
+      if (tab === 3) resizeArenaCanvas();
+    }
+
+    function getDiffMultiplier(selectId) {
+      const val = document.getElementById(selectId)?.value || 'normal';
+      if (val === 'easy') return 0.78;
+      if (val === 'extreme') return 1.45;
+      return 1.0;
+    }
+
+    function showModal(emoji, title, text) {
+      document.getElementById('modalEmoji').textContent = emoji;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalText').textContent = text;
+      document.getElementById('resultModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('resultModal').classList.add('hidden');
+    }
+
+    // Dibuja a Winnie Pooh con barriga (fatness) y brazos/abdominales (muscle)
+    function drawPoohCustom(ctx, x, y, fatness, facing, squash = 1, muscle = 0) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(facing * (2 - squash), squash);
+
+      const bellyRx = 20 + fatness * 18;
+      const bellyRy = 18 + fatness * 12;
+
+      // Brazos musculosos si tiene músculo
+      if (muscle > 0) {
+        const armScale = Math.min(1.8, 1 + muscle * 0.12);
+        ctx.fillStyle = '#F5B700';
+        ctx.strokeStyle = '#4A321F';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.ellipse(-bellyRx - 4, 2, 8 * armScale, 12 * armScale, -0.35, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(bellyRx + 4, 2, 8 * armScale, 12 * armScale, 0.35, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+      }
+
+      // Cuerpo / barriga amarilla
+      ctx.fillStyle = '#F5B700';
+      ctx.strokeStyle = '#4A321F';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.ellipse(0, 6, bellyRx, bellyRy, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Abdominales marcados si tiene >= 2 de músculo
+      if (muscle >= 2) {
+        ctx.strokeStyle = '#B45309';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(0, 4); ctx.lineTo(0, 18);
+        ctx.moveTo(-6, 8); ctx.lineTo(6, 8);
+        ctx.moveTo(-6, 13); ctx.lineTo(6, 13);
+        ctx.stroke();
+      }
+
+      // Camiseta roja (se ajusta a la barriga)
+      ctx.fillStyle = '#D93829';
+      ctx.strokeStyle = '#4A321F';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.ellipse(0, -1, bellyRx * 0.96, bellyRy * 0.56, 0, Math.PI, 0, false);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Orejas
+      ctx.fillStyle = '#F5B700';
+      ctx.beginPath(); ctx.arc(-13, -34, 6.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(13, -34, 6.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      // Cabeza
+      ctx.beginPath(); ctx.arc(0, -21, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      // Banda de sudor gym
+      ctx.fillStyle = '#D93829';
+      ctx.fillRect(-15, -31, 30, 5);
+
+      // Ojos y nariz
+      ctx.fillStyle = '#4A321F';
+      ctx.beginPath(); ctx.arc(-5, -21, 2, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(5, -21, 2, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(0, -15, 3.5, 2.5, 0, 0, Math.PI * 2); ctx.fill();
+
+      ctx.restore();
+    }
+
+    // =====================================================================
+    // JUEGO 1: DÍA DE VOLUMEN (ARCADE CATCH)
+    // =====================================================================
+    const canvas = document.getElementById('catchCanvas');
+    const ctx = canvas.getContext('2d');
+    const G1_GOAL = 1000;
+
+    const GOOD_ITEMS = [
+      { emoji: '🍗', pts: 20, label: 'Pollo', isGood: true, size: 30, bg: '#FDE68A', border: '#D97706', muscle: 1, fat: 0, sugar: 0 },
+      { emoji: '🏋️', pts: 5, label: 'Ejercicio', isGood: true, size: 28, bg: '#BAE6FD', border: '#0284C7', muscle: 1, fat: 0, sugar: 0 },
+      { emoji: '🍔', pts: 30, label: 'Hamburguesa', isGood: true, size: 30, bg: '#FED7AA', border: '#EA580C', muscle: 0, fat: 15, sugar: 0 },
+      { emoji: '🍯', pts: 40, label: 'Miel', isGood: true, size: 30, bg: '#FEF08A', border: '#EAB308', muscle: 0, fat: 0, sugar: 35 },
+      { emoji: '🍬', pts: 25, label: 'Caramelo', isGood: true, size: 28, bg: '#F5D0FE', border: '#A21CAF', muscle: 0, fat: 0, sugar: 25 }
+    ];
+    const BAD_ITEMS = [
+      { emoji: '⚖️', pts: 0, label: 'Balanza', isGood: false, size: 28, bg: '#FEE2E2', border: '#EF4444' },
+      { emoji: '🚬', pts: 0, label: 'Cigarro', isGood: false, size: 28, bg: '#FEE2E2', border: '#EF4444' },
+      { emoji: '🌿', pts: 0, label: 'Marihuana', isGood: false, size: 28, bg: '#FEE2E2', border: '#EF4444' },
+      { emoji: '🍺', pts: 0, label: 'Alcohol', isGood: false, size: 28, bg: '#FEE2E2', border: '#EF4444' }
+    ];
+
+    let g1Running = false;
+    let g1Score = 0;
+    let g1Lives = 3;
+    let g1Muscle = 0;
+    let g1Fat = 0;
+    let g1Sugar = 0;
+    let g1Diabetes = false;
+    let g1SlowUntil = 0;
+    let fallingItems = [];
+    let spawnTimer = 0;
+    let g1LastTime = 0;
+    let pooh1 = { x: 200, facing: 1, squash: 1 };
+    const keys1 = { left: false, right: false };
+
+    function resizeCatchCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = Math.max(280, rect.width);
+      canvas.height = Math.max(260, rect.height);
+      if (!g1Running) {
+        pooh1.x = canvas.width / 2;
+        drawGame1Scene();
+      }
+    }
+
+    function updateG1HUD() {
+      document.getElementById('g1Score').textContent = g1Score;
+      document.getElementById('g1Weight').textContent = (10 + g1Score) + ' kg';
+      document.getElementById('g1Muscle').textContent = g1Muscle + ' 💪';
+      document.getElementById('g1Lives').textContent = '❤️'.repeat(Math.max(0, g1Lives));
+      const fatPct = Math.min(100, Math.round(g1Fat));
+      const musPct = Math.min(100, Math.round(g1Muscle * 10));
+      const sugPct = Math.min(100, Math.round(g1Sugar));
+      document.getElementById('g1FatVal').textContent = fatPct + '%';
+      document.getElementById('g1FatBar').style.width = fatPct + '%';
+      document.getElementById('g1MuscleVal').textContent = musPct + '%';
+      document.getElementById('g1MuscleBar').style.width = musPct + '%';
+      document.getElementById('g1SugarVal').textContent = sugPct + '%';
+      document.getElementById('g1SugarBar').style.width = sugPct + '%';
+    }
+
+    function startGame1() {
+      resizeCatchCanvas();
+      g1Running = true;
+      g1Score = 0;
+      g1Lives = 3;
+      g1Muscle = 0;
+      g1Fat = 0;
+      g1Sugar = 0;
+      g1Diabetes = false;
+      g1SlowUntil = 0;
+      fallingItems = [];
+      spawnTimer = 0;
+      pooh1 = { x: canvas.width / 2, facing: 1, squash: 1 };
+      updateG1HUD();
+      g1LastTime = performance.now();
+      requestAnimationFrame(game1Loop);
+    }
+
+    function spawnItem() {
+      const diff = getDiffMultiplier('g1Difficulty');
+      const progress = Math.min(1, g1Score / G1_GOAL);
+      const badChance = Math.min(0.68, (0.22 + progress * 0.40) * diff);
+      const pool = Math.random() < badChance ? BAD_ITEMS : GOOD_ITEMS;
+      const tpl = pool[Math.floor(Math.random() * pool.length)];
+      const baseFall = (2.8 + progress * 5.2) * diff;
+      fallingItems.push({
+        ...tpl,
+        x: 28 + Math.random() * (canvas.width - 56),
+        y: -28,
+        vy: baseFall + Math.random() * 1.4
+      });
+    }
+
+    function drawGame1Scene() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const groundY = canvas.height - 46;
+
+      // Cielo y pasto
+      ctx.fillStyle = '#BAE6FD';
+      ctx.fillRect(0, 0, canvas.width, groundY);
+      ctx.fillStyle = '#4ADE80';
+      ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
+      ctx.fillStyle = '#16A34A';
+      ctx.fillRect(0, groundY, canvas.width, 6);
+
+      // Ítems que caen
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      for (const item of fallingItems) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(item.x, item.y, 20, 0, Math.PI * 2);
+        ctx.fillStyle = item.bg;
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = item.border;
+        ctx.stroke();
+        ctx.font = item.size + 'px sans-serif';
+        ctx.fillText(item.emoji, item.x, item.y + 2);
+        ctx.restore();
+      }
+
+      // Pooh
+      const isSlow = performance.now() < g1SlowUntil;
+      const fatness = isSlow ? 0.85 : Math.min(0.85, g1Fat / 100);
+      drawPoohCustom(ctx, pooh1.x, groundY - 22, fatness, pooh1.facing, pooh1.squash, g1Muscle);
+      if (g1Diabetes) {
+        ctx.font = 'bold 14px Fredoka, sans-serif';
+        ctx.fillStyle = '#D93829';
+        ctx.fillText('🩸 DIABETES (LENTO)', pooh1.x, groundY - 72);
+      } else if (isSlow) {
+        ctx.font = 'bold 14px Fredoka, sans-serif';
+        ctx.fillStyle = '#D93829';
+        ctx.fillText('🐢 LENTO', pooh1.x, groundY - 72);
+      }
+    }
+
+    function game1Loop(now) {
+      if (!g1Running || activeTab !== 1) return;
+      const dt = Math.min(3, (now - g1LastTime) / 16.67);
+      g1LastTime = now;
+
+      const progress = Math.min(1, g1Score / G1_GOAL);
+      const isSlow = now < g1SlowUntil;
+      const muscleBonus = Math.min(5.5, g1Muscle * 0.45);
+      const baseSpeed = 6.2 + muscleBonus;
+      const speed = g1Diabetes ? Math.max(1.8, baseSpeed * 0.38) : (isSlow ? Math.max(2.2, baseSpeed * 0.55) : baseSpeed);
+
+      if (keys1.left) { pooh1.x -= speed * dt; pooh1.facing = -1; }
+      if (keys1.right) { pooh1.x += speed * dt; pooh1.facing = 1; }
+      pooh1.x = Math.max(30, Math.min(canvas.width - 30, pooh1.x));
+      pooh1.squash += (1 - pooh1.squash) * 0.16;
+
+      spawnTimer += dt;
+      const diff = getDiffMultiplier('g1Difficulty');
+      const spawnInterval = Math.max(16, (48 - progress * 24) / diff);
+      if (spawnTimer >= spawnInterval) {
+        spawnTimer = 0;
+        spawnItem();
+      }
+
+      const groundY = canvas.height - 46;
+      for (let i = fallingItems.length - 1; i >= 0; i--) {
+        const it = fallingItems[i];
+        it.y += it.vy * dt;
+
+        if (Math.hypot(it.x - pooh1.x, it.y - (groundY - 24)) < 40) {
+          if (it.isGood) {
+            g1Score += it.pts;
+            if (it.label === 'Ejercicio' || it.label === 'Pollo') {
+              g1Muscle += it.muscle || 1;
+            }
+            if (it.fat) {
+              g1Fat = Math.min(100, g1Fat + it.fat);
+              g1SlowUntil = now + 2000;
+            }
+            if (it.sugar) {
+              g1Sugar = Math.min(100, g1Sugar + it.sugar);
+              if (g1Sugar >= 100) g1Diabetes = true;
+            }
+            pooh1.squash = 0.84;
+            if (g1Score >= G1_GOAL) {
+              g1Running = false;
+              updateG1HUD();
+              showModal('🏆', '¡RÉCORD DE 1000 KG!', '¡Feliz Cumpleaños! Pooh rompió su PR de volumen en el Bosque de los Cien Acres.');
+              return;
+            }
+          } else {
+            g1Lives--;
+            if (g1Lives <= 0) {
+              g1Running = false;
+              updateG1HUD();
+              showModal('😵', '¡Fin del Entrenamiento!', `Llegaste a ${10 + g1Score} kg con ${g1Muscle} 💪 de músculo.`);
+              return;
+            }
+          }
+          fallingItems.splice(i, 1);
+          updateG1HUD();
+          continue;
+        }
+
+        if (it.y > canvas.height + 30) {
+          fallingItems.splice(i, 1);
+        }
+      }
+
+      drawGame1Scene();
+      requestAnimationFrame(game1Loop);
+    }
+
+    // Controles táctiles Juego 1
+    const g1BtnLeft = document.getElementById('g1BtnLeft');
+    const g1BtnRight = document.getElementById('g1BtnRight');
+    ['touchstart', 'mousedown'].forEach(ev => {
+      g1BtnLeft.addEventListener(ev, e => { e.preventDefault(); keys1.left = true; });
+      g1BtnRight.addEventListener(ev, e => { e.preventDefault(); keys1.right = true; });
+    });
+    ['touchend', 'mouseup', 'mouseleave'].forEach(ev => {
+      g1BtnLeft.addEventListener(ev, () => keys1.left = false);
+      g1BtnRight.addEventListener(ev, () => keys1.right = false);
+    });
+
+    // =====================================================================
+    // JUEGO 2: HIP THRUST PR CHALLENGE (PERSPECTIVA FRONTAL)
+    // =====================================================================
+    let g2Running = false;
+    let g2TimeLeft = 25;
+    let g2TimerInterval = null;
+    let htGravityInterval = null;
+    let htPlatesPerSide = 2;
+    let htHeight = 0;
+    let htReps = 0;
+    const HT_TARGET_REPS = 5;
+
+    let g2HoneyTimeLeft = 0;
+    let g2HoneyInterval = null;
+    let g2HoneyUsesLeft = 5;
+    let g2DiabetesTimeLeft = 0;
+    let g2DiabetesInterval = null;
+
+    function getTotalWeight() {
+      return 45 + (htPlatesPerSide * 2 * 45);
+    }
+
+    function adjustPlates(delta) {
+      if (g2Running) return;
+      htPlatesPerSide = Math.max(0, Math.min(6, htPlatesPerSide + delta));
+      renderPlates();
+    }
+
+    function renderPlates() {
+      const left = document.getElementById('htSvgPlatesLeft');
+      const right = document.getElementById('htSvgPlatesRight');
+      if (!left || !right) return;
+      left.innerHTML = '';
+      right.innerHTML = '';
+      for (let i = 0; i < htPlatesPerSide; i++) {
+        const lx = 78 - i * 10;
+        const rx = 234 + i * 10;
+        left.innerHTML += `<rect x="${lx}" y="114" width="8" height="54" rx="2" fill="#1F2937" stroke="#4B5563" stroke-width="1.5"/>`;
+        right.innerHTML += `<rect x="${rx}" y="114" width="8" height="54" rx="2" fill="#1F2937" stroke="#4B5563" stroke-width="1.5"/>`;
+      }
+      const total = getTotalWeight();
+      document.getElementById('htPlatesCount').textContent = htPlatesPerSide;
+      document.getElementById('htTotalWeight').textContent = `${total} lb`;
+      document.getElementById('htSvgBarLabel').textContent = `${total} lb`;
+    }
+
+    function updateG2HoneyBtn() {
+      const btn = document.getElementById('g2HoneyBtn');
+      if (btn) btn.textContent = `🍯 Darle Miel (${g2HoneyUsesLeft}/5 • x2)`;
+    }
+
+    function giveHoneyG2() {
+      if (!g2Running || g2HoneyUsesLeft <= 0) return;
+      g2HoneyUsesLeft--;
+      updateG2HoneyBtn();
+
+      g2HoneyTimeLeft = 5;
+      const statusEl = document.getElementById('g2HoneyStatus');
+      const timerEl = document.getElementById('g2HoneyTimer');
+      statusEl.classList.remove('hidden');
+      timerEl.textContent = g2HoneyTimeLeft;
+      clearInterval(g2HoneyInterval);
+      g2HoneyInterval = setInterval(() => {
+        if (!g2Running) { clearInterval(g2HoneyInterval); return; }
+        g2HoneyTimeLeft--;
+        timerEl.textContent = g2HoneyTimeLeft;
+        if (g2HoneyTimeLeft <= 0) {
+          clearInterval(g2HoneyInterval);
+          statusEl.classList.add('hidden');
+        }
+      }, 1000);
+
+      // 50% de probabilidad de diabetes por 2 segundos
+      if (Math.random() < 0.5) {
+        g2DiabetesTimeLeft = 2;
+        const dStatus = document.getElementById('g2DiabetesStatus');
+        const dTimer = document.getElementById('g2DiabetesTimer');
+        dStatus.classList.remove('hidden');
+        dTimer.textContent = g2DiabetesTimeLeft;
+        clearInterval(g2DiabetesInterval);
+        g2DiabetesInterval = setInterval(() => {
+          if (!g2Running) { clearInterval(g2DiabetesInterval); return; }
+          g2DiabetesTimeLeft--;
+          dTimer.textContent = g2DiabetesTimeLeft;
+          if (g2DiabetesTimeLeft <= 0) {
+            clearInterval(g2DiabetesInterval);
+            dStatus.classList.add('hidden');
+          }
+        }, 1000);
+      }
+    }
+
+    function updateG2HUD() {
+      document.getElementById('g2Timer').textContent = g2TimeLeft + 's';
+      document.getElementById('htReps').textContent = htReps;
+      const pct = Math.max(0, Math.min(100, Math.round(htHeight)));
+      document.getElementById('htHeightPercent').textContent = pct + '%';
+      document.getElementById('htHeightBar').style.width = pct + '%';
+      const liftPx = (pct / 100) * 34;
+      document.getElementById('htHipAndBarGroup').style.transform = `translateY(-${liftPx}px)`;
+      document.getElementById('htLegsGroup').style.transform = `translateY(-${liftPx * 0.45}px)`;
+    }
+
+    function startGame2() {
+      clearInterval(g2TimerInterval);
+      clearInterval(htGravityInterval);
+      clearInterval(g2HoneyInterval);
+      clearInterval(g2DiabetesInterval);
+      g2Running = true;
+      g2TimeLeft = 25;
+      htHeight = 0;
+      htReps = 0;
+      g2HoneyTimeLeft = 0;
+      g2HoneyUsesLeft = 5;
+      g2DiabetesTimeLeft = 0;
+      updateG2HoneyBtn();
+      document.getElementById('g2HoneyStatus').classList.add('hidden');
+      document.getElementById('g2DiabetesStatus').classList.add('hidden');
+      document.getElementById('htLockoutBanner').classList.add('hidden');
+      renderPlates();
+      updateG2HUD();
+      document.getElementById('g2StartBtn').textContent = 'Reiniciar Serie';
+
+      g2TimerInterval = setInterval(() => {
+        if (!g2Running) return;
+        g2TimeLeft--;
+        updateG2HUD();
+        if (g2TimeLeft <= 0) finishGame2(htReps >= HT_TARGET_REPS);
+      }, 1000);
+
+      htGravityInterval = setInterval(() => {
+        if (!g2Running) return;
+        const diff = getDiffMultiplier('g2Difficulty');
+        const gravityPull = (1.6 + htPlatesPerSide * 1.15) * diff;
+        if (htHeight > 0) {
+          htHeight = Math.max(0, htHeight - gravityPull);
+          updateG2HUD();
+        }
+      }, 60);
+    }
+
+    function doHipThrust() {
+      if (!g2Running) return;
+      const diff = getDiffMultiplier('g2Difficulty');
+      const honeyBoost = g2HoneyTimeLeft > 0 ? 2 : 1;
+      const diabetesPenalty = g2DiabetesTimeLeft > 0 ? 0.35 : 1;
+      const pushPower = Math.max(4, ((22 - htPlatesPerSide * 1.8) / diff) * honeyBoost * diabetesPenalty);
+      htHeight = Math.min(100, htHeight + pushPower);
+      if (htHeight >= 100) {
+        htReps++;
+        htHeight = 0;
+        const banner = document.getElementById('htLockoutBanner');
+        banner.classList.remove('hidden');
+        setTimeout(() => banner.classList.add('hidden'), 650);
+        if (htReps >= HT_TARGET_REPS) {
+          finishGame2(true);
+          return;
+        }
+      }
+      updateG2HUD();
+    }
+
+    function finishGame2(won) {
+      g2Running = false;
+      clearInterval(g2TimerInterval);
+      clearInterval(htGravityInterval);
+      clearInterval(g2HoneyInterval);
+      clearInterval(g2DiabetesInterval);
+      document.getElementById('g2HoneyStatus').classList.add('hidden');
+      document.getElementById('g2DiabetesStatus').classList.add('hidden');
+      updateG2HUD();
+      if (won) {
+        showModal('🏆', '¡NUEVO PR EN HIP THRUST!', `¡Completaste las ${HT_TARGET_REPS} repeticiones con ${getTotalWeight()} lb! ¡Feliz Cumpleaños!`);
+      } else {
+        showModal('😅', '¡Tiempo Agotado!', `Lograste ${htReps}/${HT_TARGET_REPS} repeticiones con ${getTotalWeight()} lb. ¡Inténtalo de nuevo!`);
+      }
+    }
+
+    // =====================================================================
+    // JUEGO 3: MODO SNAKE / ARENA (BOSQUE DE LOS CIEN ACRES)
+    // =====================================================================
+    const aCanvas = document.getElementById('arenaCanvas');
+    const aCtx = aCanvas.getContext('2d');
+
+    const ARENA_FOOD_POOL = [
+      { emoji: '🍗', pts: 20, label: 'Pollo', muscle: 1, fat: 0, sugar: 0 },
+      { emoji: '🏋️', pts: 5, label: 'Ejercicio', muscle: 1, fat: 0, sugar: 0 },
+      { emoji: '🍔', pts: 30, label: 'Hamburguesa', muscle: 0, fat: 15, sugar: 0 },
+      { emoji: '🍯', pts: 40, label: 'Miel', muscle: 0, fat: 0, sugar: 35 },
+      { emoji: '🍬', pts: 25, label: 'Caramelo', muscle: 0, fat: 0, sugar: 25 }
+    ];
+    const ARENA_ENEMIES = ['⚖️', '🚬', '🌿', '🍺'];
+
+    let g3Running = false;
+    let g3Score = 0;
+    let g3Level = 1;
+    let g3Lives = 3;
+    let g3Muscle = 0;
+    let g3Fat = 0;
+    let g3Sugar = 0;
+    let g3Diabetes = false;
+    let g3SlowUntil = 0;
+    let g3LastTime = 0;
+    let g3SpawnTimer = 0;
+    let aPlayer = { x: 200, y: 200, facing: 1, dashTimer: 0, dashCooldown: 0 };
+    let aTail = [];
+    let aFood = [];
+    let aEnemies = [];
+    const keys3 = { up: false, down: false, left: false, right: false };
+
+    function resizeArenaCanvas() {
+      const rect = aCanvas.parentElement.getBoundingClientRect();
+      aCanvas.width = Math.max(280, rect.width);
+      aCanvas.height = Math.max(260, rect.height);
+      if (!g3Running) {
+        aPlayer.x = aCanvas.width / 2;
+        aPlayer.y = aCanvas.height / 2;
+        drawArenaScene();
+      }
+    }
+
+    function updateG3HUD() {
+      document.getElementById('g3Score').textContent = (10 + g3Score) + ' kg';
+      document.getElementById('g3Muscle').textContent = g3Muscle + ' 💪';
+      document.getElementById('g3Level').textContent = g3Level;
+      document.getElementById('g3Lives').textContent = '❤️'.repeat(Math.max(0, g3Lives));
+      const fatPct = Math.min(100, Math.round(g3Fat));
+      const musPct = Math.min(100, Math.round(g3Muscle * 10));
+      const sugPct = Math.min(100, Math.round(g3Sugar));
+      document.getElementById('g3FatVal').textContent = fatPct + '%';
+      document.getElementById('g3FatBar').style.width = fatPct + '%';
+      document.getElementById('g3MuscleVal').textContent = musPct + '%';
+      document.getElementById('g3MuscleBar').style.width = musPct + '%';
+      document.getElementById('g3SugarVal').textContent = sugPct + '%';
+      document.getElementById('g3SugarBar').style.width = sugPct + '%';
+      const dashEl = document.getElementById('g3DashStatus');
+      if (aPlayer.dashCooldown > 0) {
+        dashEl.textContent = 'Recargando...';
+        dashEl.className = 'text-poohRed';
+      } else {
+        dashEl.textContent = 'LISTO ⚡';
+        dashEl.className = 'text-forest';
+      }
+    }
+
+    function spawnArenaFood() {
+      const item = ARENA_FOOD_POOL[Math.floor(Math.random() * ARENA_FOOD_POOL.length)];
+      aFood.push({
+        x: 36 + Math.random() * (aCanvas.width - 72),
+        y: 36 + Math.random() * (aCanvas.height - 72),
+        ...item
+      });
+    }
+
+    function spawnArenaEnemy() {
+      const diff = getDiffMultiplier('g3Difficulty');
+      const edge = Math.floor(Math.random() * 4);
+      let x = 0, y = 0;
+      if (edge === 0) { x = Math.random() * aCanvas.width; y = -20; }
+      else if (edge === 1) { x = aCanvas.width + 20; y = Math.random() * aCanvas.height; }
+      else if (edge === 2) { x = Math.random() * aCanvas.width; y = aCanvas.height + 20; }
+      else { x = -20; y = Math.random() * aCanvas.height; }
+
+      const angle = Math.atan2(aPlayer.y - y, aPlayer.x - x);
+      const speed = (2.4 + g3Level * 0.55) * diff;
+      aEnemies.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        emoji: ARENA_ENEMIES[Math.floor(Math.random() * ARENA_ENEMIES.length)]
+      });
+    }
+
+    function triggerDash() {
+      if (!g3Running || aPlayer.dashCooldown > 0) return;
+      aPlayer.dashTimer = 10;
+      aPlayer.dashCooldown = 65;
+      updateG3HUD();
+    }
+
+    function startGame3() {
+      resizeArenaCanvas();
+      g3Running = true;
+      g3Score = 0;
+      g3Level = 1;
+      g3Lives = 3;
+      g3Muscle = 0;
+      g3Fat = 0;
+      g3Sugar = 0;
+      g3Diabetes = false;
+      g3SlowUntil = 0;
+      g3SpawnTimer = 0;
+      aPlayer = { x: aCanvas.width / 2, y: aCanvas.height / 2, facing: 1, dashTimer: 0, dashCooldown: 0 };
+      aTail = [];
+      aFood = [];
+      aEnemies = [];
+      for (let i = 0; i < 4; i++) spawnArenaFood();
+      updateG3HUD();
+      g3LastTime = performance.now();
+      requestAnimationFrame(game3Loop);
+    }
+
+    function drawHundredAcreBackground() {
+      const w = aCanvas.width, h = aCanvas.height;
+      // Pradera
+      aCtx.fillStyle = '#86EFAC';
+      aCtx.fillRect(0, 0, w, h);
+      // Sendero de tierra serpenteante
+      aCtx.strokeStyle = '#E5C69A';
+      aCtx.lineWidth = 46;
+      aCtx.lineCap = 'round';
+      aCtx.beginPath();
+      aCtx.moveTo(-20, h * 0.65);
+      aCtx.bezierCurveTo(w * 0.3, h * 0.4, w * 0.65, h * 0.85, w + 20, h * 0.35);
+      aCtx.stroke();
+      // Árboles en las esquinas
+      const trees = [
+        [36, 36, 32], [w - 42, 40, 36], [44, h - 40, 34], [w - 40, h - 44, 30]
+      ];
+      for (const [tx, ty, tr] of trees) {
+        aCtx.fillStyle = '#15803D';
+        aCtx.beginPath(); aCtx.arc(tx, ty, tr, 0, Math.PI * 2); aCtx.fill();
+        aCtx.fillStyle = '#22C55E';
+        aCtx.beginPath(); aCtx.arc(tx - 6, ty - 6, tr * 0.65, 0, Math.PI * 2); aCtx.fill();
+      }
+      // Florecitas
+      aCtx.fillStyle = '#FEF08A';
+      [[w*0.25, h*0.2], [w*0.75, h*0.25], [w*0.3, h*0.8], [w*0.7, h*0.75]].forEach(([fx, fy]) => {
+        aCtx.beginPath(); aCtx.arc(fx, fy, 4, 0, Math.PI * 2); aCtx.fill();
+      });
+    }
+
+    function drawArenaScene() {
+      drawHundredAcreBackground();
+
+      // Cola de tarros de miel estilo Snake
+      aCtx.textAlign = 'center';
+      aCtx.textBaseline = 'middle';
+      aCtx.font = '20px sans-serif';
+      for (const t of aTail) {
+        aCtx.fillText('🍯', t.x, t.y);
+      }
+
+      // Comida limpia sin burbujas
+      aCtx.font = '28px sans-serif';
+      for (const f of aFood) {
+        aCtx.fillText(f.emoji, f.x, f.y);
+      }
+
+      // Enemigos limpios sin burbujas
+      for (const e of aEnemies) {
+        aCtx.fillText(e.emoji, e.x, e.y);
+      }
+
+      // Pooh
+      const isSlow = performance.now() < g3SlowUntil;
+      const fatness = isSlow ? 0.85 : Math.min(0.85, g3Fat / 100);
+      drawPoohCustom(aCtx, aPlayer.x, aPlayer.y, fatness, aPlayer.facing, 1, g3Muscle);
+      if (g3Diabetes) {
+        aCtx.font = 'bold 13px Fredoka, sans-serif';
+        aCtx.fillStyle = '#D93829';
+        aCtx.fillText('🩸 DIABETES', aPlayer.x, aPlayer.y - 46);
+      } else if (isSlow) {
+        aCtx.font = 'bold 13px Fredoka, sans-serif';
+        aCtx.fillStyle = '#D93829';
+        aCtx.fillText('🐢 LENTO', aPlayer.x, aPlayer.y - 46);
+      }
+    }
+
+    function game3Loop(now) {
+      if (!g3Running || activeTab !== 3) return;
+      const dt = Math.min(3, (now - g3LastTime) / 16.67);
+      g3LastTime = now;
+
+      let mx = (keys3.right ? 1 : 0) - (keys3.left ? 1 : 0);
+      let my = (keys3.down ? 1 : 0) - (keys3.up ? 1 : 0);
+      if (mx !== 0 && my !== 0) { mx *= 0.707; my *= 0.707; }
+      if (mx !== 0) aPlayer.facing = mx > 0 ? 1 : -1;
+
+      const isSlow = now < g3SlowUntil;
+      const fatness = isSlow ? 0.85 : Math.min(0.85, g3Fat / 100);
+      const muscleBonus = Math.min(4.0, g3Muscle * 0.35);
+      const baseSpeed = 4.6 + muscleBonus;
+      let speed = g3Diabetes ? Math.max(1.6, baseSpeed * 0.38) : (isSlow ? Math.max(2.0, baseSpeed * 0.55) : baseSpeed);
+      if (aPlayer.dashTimer > 0) {
+        speed *= 2.8;
+        aPlayer.dashTimer -= dt;
+      }
+      if (aPlayer.dashCooldown > 0) {
+        aPlayer.dashCooldown = Math.max(0, aPlayer.dashCooldown - dt);
+        updateG3HUD();
+      }
+
+      aPlayer.x = Math.max(26, Math.min(aCanvas.width - 26, aPlayer.x + mx * speed * dt));
+      aPlayer.y = Math.max(30, Math.min(aCanvas.height - 26, aPlayer.y + my * speed * dt));
+
+      // Actualizar cola
+      if (aTail.length > 0) {
+        let tx = aPlayer.x, ty = aPlayer.y;
+        for (const seg of aTail) {
+          const dx = tx - seg.x, dy = ty - seg.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 22) {
+            seg.x += (dx / dist) * (dist - 22);
+            seg.y += (dy / dist) * (dist - 22);
+          }
+          tx = seg.x; ty = seg.y;
+        }
+      }
+
+      // Comer ítems
+      for (let i = aFood.length - 1; i >= 0; i--) {
+        const f = aFood[i];
+        if (Math.hypot(f.x - aPlayer.x, f.y - aPlayer.y) < 34 + fatness * 14) {
+          g3Score += f.pts;
+          if (f.label === 'Ejercicio' || f.label === 'Pollo') {
+            g3Muscle += f.muscle || 1;
+          }
+          if (f.fat) {
+            g3Fat = Math.min(100, g3Fat + f.fat);
+            g3SlowUntil = now + 2000;
+          }
+          if (f.sugar) {
+            g3Sugar = Math.min(100, g3Sugar + f.sugar);
+            if (g3Sugar >= 100) g3Diabetes = true;
+          }
+          g3Level = 1 + Math.floor(g3Score / 120);
+          if (aTail.length < 12) aTail.push({ x: aPlayer.x, y: aPlayer.y });
+          aFood.splice(i, 1);
+          spawnArenaFood();
+          updateG3HUD();
+        }
+      }
+
+      // Generar enemigos
+      g3SpawnTimer += dt;
+      const diff = getDiffMultiplier('g3Difficulty');
+      const spawnEvery = Math.max(18, (60 - g3Level * 6) / diff);
+      if (g3SpawnTimer >= spawnEvery) {
+        g3SpawnTimer = 0;
+        spawnArenaEnemy();
+      }
+
+      // Mover enemigos
+      for (let i = aEnemies.length - 1; i >= 0; i--) {
+        const e = aEnemies[i];
+        e.x += e.vx * dt;
+        e.y += e.vy * dt;
+        if (Math.hypot(e.x - aPlayer.x, e.y - aPlayer.y) < 28) {
+          g3Lives--;
+          aEnemies.splice(i, 1);
+          updateG3HUD();
+          if (g3Lives <= 0) {
+            g3Running = false;
+            showModal('💥', '¡Atrapado en el Bosque!', `Sobreviviste hasta el Nivel ${g3Level} con ${10 + g3Score} kg y ${g3Muscle} 💪.`);
+            return;
+          }
+          continue;
+        }
+        if (e.x < -60 || e.x > aCanvas.width + 60 || e.y < -60 || e.y > aCanvas.height + 60) {
+          aEnemies.splice(i, 1);
+        }
+      }
+
+      drawArenaScene();
+      requestAnimationFrame(game3Loop);
+    }
+
+    // D-Pad móvil Juego 3
+    [['dpadUp', 'up'], ['dpadDown', 'down'], ['dpadLeft', 'left'], ['dpadRight', 'right']].forEach(([id, dir]) => {
+      const btn = document.getElementById(id);
+      ['touchstart', 'mousedown'].forEach(ev => btn.addEventListener(ev, e => { e.preventDefault(); keys3[dir] = true; }));
+      ['touchend', 'mouseup', 'mouseleave'].forEach(ev => btn.addEventListener(ev, () => keys3[dir] = false));
+    });
+
+    // =====================================================================
+    // EVENTOS GLOBALES DE TECLADO Y REDIMENSIONAMIENTO
+    // =====================================================================
+    window.addEventListener('keydown', e => {
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) {
+        e.preventDefault();
+      }
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { keys1.left = true; keys3.left = true; }
+      if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { keys1.right = true; keys3.right = true; }
+      if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') keys3.up = true;
+      if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') keys3.down = true;
+      if (e.key === ' ') {
+        if (activeTab === 2) doHipThrust();
+        if (activeTab === 3) triggerDash();
+      }
+    });
+
+    window.addEventListener('keyup', e => {
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { keys1.left = false; keys3.left = false; }
+      if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { keys1.right = false; keys3.right = false; }
+      if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') keys3.up = false;
+      if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') keys3.down = false;
+    });
+
+    window.addEventListener('resize', () => {
+      if (activeTab === 1) resizeCatchCanvas();
+      if (activeTab === 3) resizeArenaCanvas();
+    });
+
+    window.addEventListener('load', () => {
+      resizeCatchCanvas();
+      renderPlates();
+    });
+  </script>
+</body>
+</html>

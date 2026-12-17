@@ -1,0 +1,1341 @@
+/* ==========================================================================
+   ATELIER BOTANIQUE - HAUTE FLORISTERIE & LUXURY EDITORIAL DESIGN SYSTEM
+   Aesthetic: Vogue Floral, Kinfolk Botanical, Cartier Haute Joaillerie
+   ========================================================================== */
+
+:root {
+  /* Editorial Luxury Color Palette */
+  --bg-alabaster: #FAF8F5;
+  --bg-pearl: #F4F1EA;
+  --bg-card: #FFFFFF;
+  --bg-passepartout: #F9F6F0;
+  
+  --atelier-dark: #111A15;
+  --atelier-forest: #1C2E24;
+  --atelier-forest-deep: #122018;
+  --atelier-olive: #2B3D32;
+  --atelier-body: #34423A;
+  --atelier-muted: #627067;
+  --atelier-subtle: #93A097;
+  --atelier-mineral: #E8E3D9;
+
+  /* Fine Jewelry Gold & Brass Accents */
+  --gold-champagne: #D4AF37;
+  --gold-brass: #B89758;
+  --gold-deep: #8E7036;
+  --gold-soft: #F6EFE2;
+  --gold-hairline: rgba(184, 151, 88, 0.22);
+  --gold-border-focus: rgba(184, 151, 88, 0.65);
+  --gold-glow: rgba(184, 151, 88, 0.16);
+  --gold-silk: linear-gradient(90deg, #A88746 0%, #D4AF37 50%, #B89758 100%);
+
+  /* Border Filets */
+  --border-filet: 1px solid var(--gold-hairline);
+  --border-filet-subtle: 1px solid rgba(28, 46, 36, 0.08);
+
+  /* Color Category Codes for Results Spectrum */
+  --color-blanco: #E8E6E1;
+  --color-negro: #1A1A1A;
+  --color-azul: #2B6CB0;
+  --color-amarillo: #E5A93C;
+  --color-rojo: #C53030;
+  --color-naranja: #DD6B20;
+
+  /* Typography */
+  --font-serif-display: 'Cormorant Garamond', Georgia, serif;
+  --font-serif-editorial: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Haute Horlogerie & Gallery Shadows */
+  --shadow-subtle: 0 4px 14px rgba(28, 46, 36, 0.03);
+  --shadow-couture: 0 20px 45px -15px rgba(28, 46, 36, 0.07), 0 2px 6px rgba(28, 46, 36, 0.02);
+  --shadow-hover: 0 24px 50px -12px rgba(28, 46, 36, 0.12), 0 0 0 1px rgba(184, 151, 88, 0.35);
+  --shadow-deep: 0 30px 60px -15px rgba(18, 32, 24, 0.18);
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 0.22s var(--ease-cinematic);
+  --transition-smooth: 0.42s var(--ease-cinematic);
+  --transition-slow: 0.75s var(--ease-cinematic);
+}
+
+/* ==========================================================================
+   BASE & RESET
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-alabaster);
+  color: var(--atelier-body);
+  line-height: 1.65;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background-image: 
+    radial-gradient(circle at 15% 15%, rgba(184, 151, 88, 0.045) 0%, transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(28, 46, 36, 0.04) 0%, transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(246, 239, 226, 0.5) 0%, transparent 80%);
+}
+
+/* Ambient Visual Glows */
+.ambient-glow {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(140px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+}
+
+.glow-1 {
+  width: 550px;
+  height: 550px;
+  background: rgba(246, 239, 226, 0.85);
+  top: -180px;
+  right: -120px;
+}
+
+.glow-2 {
+  width: 650px;
+  height: 650px;
+  background: rgba(218, 230, 223, 0.4);
+  bottom: -220px;
+  left: -160px;
+}
+
+.glow-3 {
+  width: 400px;
+  height: 400px;
+  background: rgba(184, 151, 88, 0.07);
+  top: 38%;
+  left: 28%;
+}
+
+/* App Wrapper */
+.app-wrapper {
+  position: relative;
+  z-index: 1;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 24px 24px 60px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Luxury Card Mixin (Jewelry Box Aesthetic) */
+.card-luxury {
+  background: var(--bg-card);
+  border: var(--border-filet);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-couture);
+  position: relative;
+  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth), border-color var(--transition-smooth);
+}
+
+/* ==========================================================================
+   TOP HEADER / MAISON BRANDING
+   ========================================================================== */
+.atelier-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0 24px;
+  border-bottom: 1px solid rgba(184, 151, 88, 0.16);
+  margin-bottom: 30px;
+}
+
+.brand-badge {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-monogram {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, #FAF8F5, var(--gold-soft));
+  border: 1px solid rgba(184, 151, 88, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--atelier-forest);
+  box-shadow: 0 4px 12px rgba(184, 151, 88, 0.12);
+  transition: transform var(--transition-fast);
+}
+
+.brand-badge:hover .brand-monogram {
+  transform: rotate(6deg) scale(1.04);
+}
+
+.crest-svg {
+  width: 28px;
+  height: 28px;
+}
+
+.brand-titles {
+  display: flex;
+  flex-direction: column;
+}
+
+.atelier-name {
+  font-family: var(--font-serif-editorial);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--atelier-forest-deep);
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.atelier-subtitle {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  font-weight: 600;
+}
+
+.header-right-meta {
+  display: flex;
+  align-items: center;
+}
+
+.quiz-edition {
+  font-size: 0.78rem;
+  color: var(--atelier-muted);
+  background: rgba(250, 248, 245, 0.8);
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(184, 151, 88, 0.2);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   VIEW SWITCHING & CINEMATIC FADES
+   ========================================================================== */
+.view {
+  display: none;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.45s var(--ease-cinematic), transform 0.45s var(--ease-cinematic);
+}
+
+.view.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   VIEW 1: WELCOME SCREEN (EDITORIAL COVER)
+   ========================================================================== */
+.welcome-card {
+  max-width: 800px;
+  margin: 24px auto 40px;
+  padding: 56px 48px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF8 100%);
+}
+
+.welcome-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gold-silk);
+}
+
+.badge-pill {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--gold-deep);
+  background: var(--gold-soft);
+  padding: 6px 18px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(184, 151, 88, 0.28);
+  margin-bottom: 24px;
+  text-transform: uppercase;
+}
+
+.hero-title {
+  font-family: var(--font-serif-display);
+  font-size: clamp(2.3rem, 5.2vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: 0.02em;
+  color: var(--atelier-forest-deep);
+  margin-bottom: 22px;
+}
+
+.hero-description {
+  font-size: 1.06rem;
+  color: var(--atelier-muted);
+  max-width: 640px;
+  margin: 0 auto 38px;
+  line-height: 1.75;
+}
+
+.experience-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 18px;
+  margin-bottom: 44px;
+  text-align: left;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  background: var(--bg-passepartout);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(184, 151, 88, 0.16);
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.feature-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(184, 151, 88, 0.4);
+}
+
+.feat-icon {
+  font-size: 1.35rem;
+}
+
+.feat-text strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--atelier-forest);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.feat-text small {
+  font-size: 0.76rem;
+  color: var(--atelier-muted);
+}
+
+.welcome-action-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.btn-primary-luxury {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--atelier-forest);
+  color: #FAF8F5;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: var(--radius-full);
+  padding: 17px 44px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(28, 46, 36, 0.22);
+  transition: all var(--transition-smooth);
+}
+
+.btn-primary-luxury:hover {
+  background: var(--atelier-forest-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(28, 46, 36, 0.32);
+  border-color: var(--gold-champagne);
+}
+
+.btn-arrow {
+  width: 20px;
+  height: 20px;
+  transition: transform var(--transition-fast);
+}
+
+.btn-primary-luxury:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+.time-estimate {
+  font-size: 0.8rem;
+  color: var(--atelier-subtle);
+  letter-spacing: 0.02em;
+}
+
+/* ==========================================================================
+   VIEW 2: QUIZ SCREEN (REFINED CURATORIAL FLOW)
+   ========================================================================== */
+.quiz-container {
+  max-width: 840px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.quiz-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.btn-ghost-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(184, 151, 88, 0.22);
+  color: var(--atelier-forest);
+  padding: 8px 18px;
+  border-radius: var(--radius-full);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-ghost-nav svg {
+  width: 16px;
+  height: 16px;
+}
+
+.btn-ghost-nav:hover:not(:disabled) {
+  background: #FFFFFF;
+  border-color: var(--gold-brass);
+  color: var(--gold-deep);
+  transform: translateX(-2px);
+}
+
+.btn-ghost-nav:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Silk Thread Progress Bar */
+.progress-details {
+  flex: 1;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.counter-text {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--atelier-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.progress-track {
+  width: 100%;
+  height: 4px;
+  background: rgba(28, 46, 36, 0.08);
+  border-radius: var(--radius-full);
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--gold-silk);
+  border-radius: var(--radius-full);
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.45);
+  transition: width 0.45s var(--ease-cinematic);
+}
+
+.current-percent {
+  font-family: var(--font-serif-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--gold-deep);
+  letter-spacing: 0.02em;
+}
+
+/* Question Card & Smooth Micro-Animation */
+.question-card {
+  padding: 44px 40px;
+  margin-bottom: 22px;
+  background: #FFFFFF;
+  border: 1px solid rgba(184, 151, 88, 0.22);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-couture);
+}
+
+/* Cinematic Question Transition Keyframe */
+.question-card.card-enter {
+  animation: questionFadeSlide 0.42s var(--ease-cinematic) forwards;
+}
+
+@keyframes questionFadeSlide {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.question-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 34px;
+}
+
+.question-number-pill {
+  font-family: var(--font-serif-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--gold-deep);
+  background: var(--gold-soft);
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(184, 151, 88, 0.32);
+  box-shadow: 0 2px 8px rgba(184, 151, 88, 0.12);
+}
+
+.question-title {
+  font-family: var(--font-serif-display);
+  font-size: clamp(1.7rem, 3.6vw, 2.2rem);
+  font-weight: 500;
+  color: var(--atelier-forest-deep);
+  line-height: 1.24;
+  letter-spacing: 0.01em;
+}
+
+/* Options Grid - Blind & High Craft Monograms */
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 15px;
+}
+
+.option-btn {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #FFFFFF;
+  border: 1px solid rgba(28, 46, 36, 0.1);
+  border-radius: var(--radius-md);
+  padding: 18px 22px;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+  transition: all var(--transition-smooth);
+  width: 100%;
+  font-family: var(--font-sans);
+}
+
+/* Monogram Badge (Wax Seal / Circular Brass Medallion) */
+.option-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: var(--bg-alabaster);
+  border: 1px solid rgba(184, 151, 88, 0.38);
+  color: var(--atelier-forest);
+  font-family: var(--font-serif-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: all var(--transition-fast);
+}
+
+.option-text {
+  font-size: 0.96rem;
+  color: var(--atelier-body);
+  line-height: 1.48;
+  letter-spacing: 0.01em;
+  flex: 1;
+}
+
+/* Hover: Fine Jewelry Sheen & Millimetric Lift */
+.option-btn:hover {
+  border-color: rgba(184, 151, 88, 0.65);
+  background: #FFFDF9;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -6px rgba(184, 151, 88, 0.16);
+}
+
+.option-btn:hover .option-badge {
+  background: var(--gold-soft);
+  color: var(--gold-deep);
+  border-color: var(--gold-champagne);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.25);
+}
+
+/* Selected & Active State: Destello de Latón & Confirmación Háptica Suntuosa */
+.option-btn:active,
+.option-btn.selected {
+  border-color: var(--gold-champagne);
+  background: #FDFBF7;
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 2px var(--gold-champagne), 0 10px 25px -5px rgba(212, 175, 55, 0.28);
+}
+
+.option-btn.selected .option-badge {
+  background: var(--atelier-forest);
+  color: #FAF4E8;
+  border-color: var(--gold-champagne);
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
+}
+
+.quiz-footer-hint {
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--atelier-subtle);
+  font-style: italic;
+  font-family: var(--font-serif-display);
+  letter-spacing: 0.02em;
+}
+
+/* ==========================================================================
+   VIEW 3: LOADING SCREEN
+   ========================================================================== */
+.loading-card {
+  max-width: 520px;
+  margin: 70px auto;
+  padding: 64px 36px;
+  text-align: center;
+  background: #FFFFFF;
+}
+
+.botanical-loader {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader-circle {
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgba(184, 151, 88, 0.18);
+  border-top-color: var(--atelier-forest);
+  border-right-color: var(--gold-champagne);
+  border-radius: 50%;
+  animation: spin 1.3s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
+}
+
+.loader-flower {
+  font-size: 2.1rem;
+  animation: pulse-flower 2.2s ease-in-out infinite;
+}
+
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse-flower {
+  0%, 100% { transform: scale(0.92); opacity: 0.85; }
+  50% { transform: scale(1.14); opacity: 1; }
+}
+
+.loading-title {
+  font-family: var(--font-serif-display);
+  font-size: 1.9rem;
+  font-weight: 500;
+  color: var(--atelier-forest);
+  margin-bottom: 10px;
+}
+
+.loading-subtitle {
+  font-size: 0.92rem;
+  color: var(--atelier-muted);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   VIEW 4: RESULTS SCREEN (DOSSIER BOTANIQUE DE HAUTE FLORISTERIE)
+   ========================================================================== */
+.results-wrapper {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.result-header-badge {
+  text-align: center;
+  margin-bottom: 34px;
+}
+
+.result-label {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--gold-deep);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  position: relative;
+  padding: 0 16px;
+}
+
+.result-label::before, .result-label::after {
+  content: "—";
+  position: absolute;
+  color: rgba(184, 151, 88, 0.4);
+}
+
+.result-label::before { left: 0; }
+.result-label::after { right: 0; }
+
+.result-tagline {
+  font-family: var(--font-serif-display);
+  font-style: italic;
+  font-size: clamp(1.3rem, 3.2vw, 1.75rem);
+  color: var(--atelier-forest);
+  max-width: 720px;
+  margin: 0 auto;
+  line-height: 1.35;
+}
+
+/* Results Editorial Layout */
+.result-layout {
+  display: grid;
+  grid-template-columns: 440px 1fr;
+  gap: 34px;
+  align-items: start;
+}
+
+@media (max-width: 980px) {
+  .result-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Visual Bouquet: Gallery Artwork Framed Piece */
+.bouquet-portrait-frame {
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+.gallery-passepartout {
+  padding: 14px;
+  background: var(--bg-passepartout);
+  border: 1px solid rgba(184, 151, 88, 0.28);
+  border-radius: var(--radius-md);
+  position: relative;
+}
+
+.frame-tag {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  z-index: 2;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  background: rgba(18, 32, 24, 0.88);
+  backdrop-filter: blur(8px);
+  color: #FAF4E8;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  padding: 5px 14px;
+  border-radius: var(--radius-full);
+}
+
+.image-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 420px;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #EFECE6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 1px rgba(0, 0, 0, 0.2);
+}
+
+.bouquet-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transition: transform 0.85s var(--ease-cinematic);
+}
+
+.bouquet-portrait-frame:hover .bouquet-img {
+  transform: scale(1.04);
+}
+
+.image-overlay-glow {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+}
+
+.bouquet-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 6px 4px;
+}
+
+.cert-seal-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-serif-editorial);
+  font-size: 0.82rem;
+  color: var(--gold-deep);
+  font-style: italic;
+}
+
+.cert-seal-icon {
+  width: 15px;
+  height: 15px;
+  color: var(--gold-brass);
+}
+
+.floral-code {
+  font-size: 0.72rem;
+  color: var(--atelier-subtle);
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  background: var(--bg-alabaster);
+  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+  border: 1px solid rgba(184, 151, 88, 0.16);
+}
+
+/* Harmony Bar & Spectrum Breakdown */
+.harmony-card {
+  margin-top: 22px;
+  padding: 24px;
+  background: #FFFFFF;
+}
+
+.harmony-title {
+  font-family: var(--font-serif-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--atelier-forest);
+  margin-bottom: 4px;
+}
+
+.harmony-desc {
+  font-size: 0.8rem;
+  color: var(--atelier-muted);
+  margin-bottom: 16px;
+}
+
+.spectrum-bar {
+  display: flex;
+  width: 100%;
+  height: 10px;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  background: rgba(28, 46, 36, 0.08);
+  margin-bottom: 16px;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.spectrum-segment {
+  height: 100%;
+  transition: width 0.6s var(--ease-cinematic);
+  position: relative;
+}
+
+.spectrum-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.legend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  color: var(--atelier-body);
+  background: var(--bg-passepartout);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(184, 151, 88, 0.16);
+}
+
+.legend-color {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Dossier Column: Diagnosis & Recipe */
+.bouquet-main-card {
+  padding: 40px 38px;
+  background: #FFFFFF;
+}
+
+.essence-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.pill-badge {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+}
+
+.pill-dominant {
+  background: var(--atelier-forest);
+  color: #FAF4E8;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  box-shadow: 0 2px 8px rgba(28, 46, 36, 0.15);
+}
+
+.pill-accent {
+  background: var(--gold-soft);
+  color: var(--gold-deep);
+  border: 1px solid rgba(184, 151, 88, 0.35);
+}
+
+.bouquet-title {
+  font-family: var(--font-serif-display);
+  font-size: clamp(2.1rem, 4vw, 2.85rem);
+  font-weight: 500;
+  color: var(--atelier-forest-deep);
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  margin-bottom: 26px;
+}
+
+.section-micro-title {
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--gold-deep);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.diagnosis-text {
+  font-size: 1.02rem;
+  color: var(--atelier-body);
+  line-height: 1.78;
+  letter-spacing: 0.01em;
+}
+
+.divider-line {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(184, 151, 88, 0.35) 0%, rgba(184, 151, 88, 0.08) 100%);
+  margin: 30px 0;
+}
+
+/* Architectural Recipe Grid */
+.recipe-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+@media (max-width: 640px) {
+  .recipe-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.recipe-item {
+  background: var(--bg-passepartout);
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(184, 151, 88, 0.18);
+  transition: transform var(--transition-fast);
+}
+
+.recipe-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(184, 151, 88, 0.4);
+}
+
+.recipe-item.full-width {
+  grid-column: 1 / -1;
+}
+
+.recipe-item-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.recipe-item-header strong {
+  font-size: 0.86rem;
+  color: var(--atelier-forest);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.recipe-bullet {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dominant-bullet {
+  background: var(--atelier-forest);
+  box-shadow: 0 0 6px rgba(28, 46, 36, 0.4);
+}
+
+.accent-bullet {
+  background: var(--gold-brass);
+  box-shadow: 0 0 6px rgba(184, 151, 88, 0.4);
+}
+
+.wrap-bullet {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.recipe-detail {
+  font-size: 0.9rem;
+  color: var(--atelier-muted);
+  line-height: 1.6;
+}
+
+/* Florist Note / Cita de Autor */
+.florist-note {
+  position: relative;
+  background: #FFFDF9;
+  border-left: 2px solid var(--gold-brass);
+  padding: 18px 22px 18px 26px;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  margin: 28px 0 34px;
+  border: 1px solid rgba(184, 151, 88, 0.2);
+  border-left-width: 3px;
+  border-left-color: var(--gold-brass);
+}
+
+.florist-note p {
+  font-family: var(--font-serif-display);
+  font-style: italic;
+  font-size: 1.12rem;
+  color: var(--atelier-forest);
+  line-height: 1.55;
+}
+
+.quote-mark {
+  position: absolute;
+  top: -10px;
+  left: 10px;
+  font-family: var(--font-serif-editorial);
+  font-size: 2.4rem;
+  color: rgba(184, 151, 88, 0.35);
+  pointer-events: none;
+}
+
+/* Actions Area */
+.result-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* WhatsApp: Refined Haute Couture Forest Green & Brushed Gold Accent (NEVER bright generic green) */
+.btn-whatsapp-luxury {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--atelier-forest);
+  color: #FAF4E8;
+  text-decoration: none;
+  padding: 17px 32px;
+  border-radius: var(--radius-full);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  box-shadow: 0 12px 28px rgba(28, 46, 36, 0.22);
+  transition: all var(--transition-smooth);
+}
+
+.btn-whatsapp-luxury:hover {
+  background: var(--atelier-forest-deep);
+  transform: translateY(-2px);
+  border-color: var(--gold-champagne);
+  box-shadow: 0 16px 36px rgba(28, 46, 36, 0.32), 0 0 15px rgba(212, 175, 55, 0.2);
+}
+
+.wa-icon {
+  width: 22px;
+  height: 22px;
+  color: var(--gold-champagne);
+  transition: transform var(--transition-fast);
+}
+
+.btn-whatsapp-luxury:hover .wa-icon {
+  transform: scale(1.1);
+}
+
+.secondary-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 480px) {
+  .secondary-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+.btn-secondary-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #FFFFFF;
+  border: 1px solid rgba(184, 151, 88, 0.25);
+  color: var(--atelier-forest);
+  padding: 13px 22px;
+  border-radius: var(--radius-full);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-secondary-action svg {
+  width: 16px;
+  height: 16px;
+  color: var(--gold-deep);
+}
+
+.btn-secondary-action:hover {
+  border-color: var(--gold-brass);
+  color: var(--gold-deep);
+  background: #FFFDF9;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(184, 151, 88, 0.12);
+}
+
+/* ==========================================================================
+   TOAST NOTIFICATION
+   ========================================================================== */
+.toast-message {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(50px);
+  background: rgba(18, 32, 24, 0.95);
+  backdrop-filter: blur(12px);
+  color: #FAF4E8;
+  padding: 13px 28px;
+  border-radius: var(--radius-full);
+  font-size: 0.88rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-deep);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.38s var(--ease-cinematic);
+  z-index: 1000;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+}
+
+.toast-message.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.atelier-footer {
+  margin-top: auto;
+  padding-top: 48px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--atelier-subtle);
+  border-top: 1px solid rgba(184, 151, 88, 0.16);
+  letter-spacing: 0.04em;
+}
+
+/* ==========================================================================
+   RESPONSIVE ADJUSTMENTS
+   ========================================================================== */
+@media (max-width: 768px) {
+  .app-wrapper {
+    padding: 16px 16px 40px;
+  }
+
+  .welcome-card {
+    padding: 38px 24px;
+  }
+
+  .question-card {
+    padding: 28px 20px;
+  }
+
+  .options-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bouquet-main-card {
+    padding: 28px 20px;
+  }
+
+  .header-right-meta {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   PRINT MODE / CERTIFICADO DE ESENCIA FLORAL DE AUTOR (@media print)
+   ========================================================================== */
+@media print {
+  @page {
+    margin: 1.2cm;
+    size: portrait;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #111A15 !important;
+    background-image: none !important;
+  }
+
+  .ambient-glow,
+  .atelier-header,
+  .quiz-meta-bar,
+  .btn-ghost-nav,
+  .result-actions,
+  .secondary-actions,
+  .btn-whatsapp-luxury,
+  .toast-message,
+  .atelier-footer,
+  #welcome-view,
+  #quiz-view,
+  #loading-view {
+    display: none !important;
+  }
+
+  #results-view {
+    display: block !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .results-wrapper {
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .card-luxury {
+    box-shadow: none !important;
+    border: 1px solid #B89758 !important;
+  }
+
+  .result-layout {
+    grid-template-columns: 320px 1fr !important;
+    gap: 24px !important;
+  }
+
+  .bouquet-portrait-frame {
+    border: 2px solid #B89758 !important;
+    padding: 12px !important;
+    background: #FFFFFF !important;
+  }
+
+  .gallery-passepartout {
+    background: #FAF8F5 !important;
+    border: 1px solid #D4AF37 !important;
+  }
+
+  .image-wrapper {
+    min-height: 280px !important;
+    aspect-ratio: 4 / 5 !important;
+  }
+
+  .bouquet-main-card {
+    border: 2px solid #B89758 !important;
+    padding: 24px !important;
+    background: #FFFFFF !important;
+  }
+
+  .bouquet-title {
+    font-size: 2.1rem !important;
+    color: #1C2E24 !important;
+  }
+
+  .result-header-badge::before {
+    content: "ATELIER BOTANIQUE • CERTIFICAT D'ESSENCE FLORALE D'AUTEUR";
+    display: block;
+    font-family: var(--font-serif-editorial);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: #8E7036;
+    margin-bottom: 8px;
+  }
+
+  .recipe-item {
+    background: #FAF8F5 !important;
+    border: 1px solid #D4AF37 !important;
+  }
+}
+

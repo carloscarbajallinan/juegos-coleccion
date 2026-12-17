@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Atelier Floral • Armado de Ramo Estilo Bloom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="atelier-app">
+    <!-- Barra Superior Minimalista -->
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-sub">Taller Botánico</span>
+        <h1 class="brand-title">Atelier Floral</h1>
+      </div>
+
+      <!-- Indicador de fase actual -->
+      <div class="header-phase-indicator">
+        <span class="phase-step active" id="phase-step-1">1. Armar Flores</span>
+        <span class="phase-arrow">→</span>
+        <span class="phase-step" id="phase-step-2">2. Envolver Ramo / Florero</span>
+      </div>
+
+      <div class="header-actions">
+        <button id="btn-zoom-toggle" class="btn-icon" title="Alternar Vista Zoom" aria-label="Zoom">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            <line x1="11" y1="8" x2="11" y2="14"/>
+            <line x1="8" y1="11" x2="14" y2="11"/>
+          </svg>
+          <span class="btn-text" id="zoom-btn-label">Zoom 1.2x</span>
+        </button>
+
+        <button id="btn-inspire" class="btn-icon" title="Inspiración estilo Bloom" aria-label="Inspiración">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+            <line x1="12" y1="22.08" x2="12" y2="12"/>
+          </svg>
+          <span class="btn-text">Inspiración Bloom</span>
+        </button>
+
+        <button id="btn-clear" class="btn-icon" title="Limpiar arreglo" aria-label="Limpiar">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 6h18m-2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+          </svg>
+          <span class="btn-text">Reiniciar</span>
+        </button>
+
+        <button id="btn-snapshot" class="btn-primary" title="Exportar fotografía" aria-label="Guardar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+          <span>Foto</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Espacio Principal de Trabajo con Desplazamiento Vertical Espacioso -->
+    <main class="workspace-area">
+      <!-- Escenario desplazable verticalmente -->
+      <section class="canvas-stage stage-zoom" id="canvas-stage" aria-label="Mesa de armado floral">
+        <div class="stage-scroll-canvas" id="stage-scroll-canvas">
+          <div class="canvas-background-glow"></div>
+          <div class="table-surface" id="table-surface"></div>
+
+          <!-- CONTENEDOR UNIFICADO DEL RAMO (Editor Amplio de 600px x 800px) -->
+          <div class="bouquet-stage-center" id="bouquet-stage-center">
+            <!-- Guía completa de la cúpula floral (Visible al 100%) -->
+            <div class="bouquet-dome-guide" id="dome-guide" aria-hidden="true">
+              <div class="dome-circle"></div>
+              <span class="dome-label">Cúpula Floral</span>
+            </div>
+
+            <!-- 1. Parte Trasera del Ramo / Base (Al fondo, detrás de todas las flores) -->
+            <div class="wrap-layer wrap-back wrap-hidden" id="wrap-back"></div>
+
+            <!-- 2. Capas de Flores y Follaje (Al centro, dentro del ramo) -->
+            <div class="stems-layer layer-back" id="layer-back"></div>
+            <div class="stems-layer layer-front" id="layer-front"></div>
+
+            <!-- 3. Zona Frontal del Ramo / Base (Adelante, cubre y tapa el 100% de los tallos) -->
+            <div class="wrap-layer wrap-front wrap-hidden" id="wrap-front"></div>
+          </div>
+        </div>
+
+        <!-- Inspector flotante de flor seleccionada -->
+        <div class="item-inspector" id="item-inspector" hidden>
+          <div class="inspector-pill">
+            <button id="inspector-rotate-left" class="insp-btn" title="Girar izquierda">↺</button>
+            <button id="inspector-rotate-right" class="insp-btn" title="Girar derecha">↻</button>
+            <div class="insp-divider"></div>
+            <button id="inspector-scale-down" class="insp-btn" title="Más pequeño">−</button>
+            <button id="inspector-scale-up" class="insp-btn" title="Más grande">+</button>
+            <div class="insp-divider"></div>
+            <button id="inspector-layer-toggle" class="insp-btn" title="Enviar al frente / fondo">⇅</button>
+            <div class="insp-divider"></div>
+            <button id="inspector-delete" class="insp-btn delete-btn" title="Eliminar flor">✕</button>
+          </div>
+        </div>
+
+        <div class="empty-hint" id="empty-hint">
+          <p>Organiza tus girasoles, rosas y follaje. Puedes deslizar arriba y abajo para ver el ramo completo.</p>
+        </div>
+
+        <!-- Botón flotante más PEQUEÑO y elegante para no tapar la vista -->
+        <div class="phase-action-bar">
+          <button id="btn-finish-wrap" class="btn-wrap-action">
+            <span class="btn-wrap-icon">💐</span>
+            <span id="btn-wrap-text">Envolver Ramo / Florero</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Panel / Menú Minimalista Inferior Compacto -->
+      <nav class="catalog-drawer" id="catalog-drawer" aria-label="Menú de flores y complementos">
+        <div class="drawer-header">
+          <div class="tabs-nav" role="tablist">
+            <button class="tab-btn active" role="tab" aria-selected="true" data-tab="primary">
+              <span class="tab-icon">🌻</span> Flores Principales
+            </button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="complements">
+              <span class="tab-icon">🌿</span> Follaje & Paniculata
+            </button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="wraps" id="tab-wraps-btn">
+              <span class="tab-icon">🎀</span> Paso Final: Ramos & Floreros
+            </button>
+          </div>
+        </div>
+
+        <div class="drawer-body">
+          <!-- Grid Flores Principales -->
+          <div class="palette-grid active" id="palette-primary" role="tabpanel"></div>
+
+          <!-- Grid Follaje y Relleno -->
+          <div class="palette-grid" id="palette-complements" role="tabpanel" hidden></div>
+
+          <!-- Grid Envoltorios y Floreros para el final -->
+          <div class="palette-grid" id="palette-wraps" role="tabpanel" hidden>
+            <div class="subfilter-bar">
+              <span class="filter-instruction">Selecciona el acabado final:</span>
+              <div class="filter-chips-group">
+                <button class="filter-chip active" data-filter="bouquet">Ramos</button>
+                <button class="filter-chip" data-filter="vase">Floreros</button>
+                <button class="filter-chip" data-filter="none">Sin Envoltura</button>
+              </div>
+            </div>
+            <div class="vases-cards-scroll" id="wraps-cards-container"></div>
+          </div>
+        </div>
+      </nav>
+    </main>
+
+    <!-- Modal de Vista Previa / Guardado -->
+    <dialog class="snapshot-modal" id="snapshot-modal">
+      <div class="modal-card">
+        <h3>Tu Arreglo Floral Estilo Bloom</h3>
+        <p class="modal-sub">Girasoles, Rosas y Follaje Seleccionado</p>
+        <div class="snapshot-preview-box">
+          <img id="snapshot-result-img" alt="Fotografía del arreglo">
+        </div>
+        <div class="modal-actions">
+          <button id="modal-download-btn" class="btn-primary">Descargar Fotografía</button>
+          <button id="modal-close-btn" class="btn-secondary">Cerrar</button>
+        </div>
+      </div>
+    </dialog>
+  </div>
+
+  <script src="assets-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

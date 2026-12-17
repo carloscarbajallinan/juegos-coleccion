@@ -1,0 +1,123 @@
+{
+  "collection_name": "juegos-coleccion",
+  "updated_at": "2026-12-17",
+  "categories": [
+    {
+      "id": "01_sencillos_html",
+      "label": "Sencillos / HTML",
+      "count": 8,
+      "games": [
+        {
+          "folder": "winnie-pooh-gym",
+          "name": "Winnie Pooh: Día de Volumen (Gym & Food Games)",
+          "tech": ["HTML5 Canvas", "SVG", "Tailwind CSS", "JavaScript"],
+          "status": "completo_jugable",
+          "what_it_does": "3 minijuegos en pestañas (Arcade Catch de volumen, Hip Thrust PR frontal SVG, Snake/Arena en el Bosque de los Cien Acres) + pestaña de mensaje de cumpleaños.",
+          "goal": "Regalo interactivo de cumpleaños con humor fitness y mensaje positivo sobre disfrutar el proceso sin obsesionarse con el peso."
+        },
+        {
+          "folder": "flora-dash",
+          "name": "Flora Dash (Flower Dodge)",
+          "tech": ["HTML5 Canvas", "JavaScript", "Web Audio API", "Python/Pygame"],
+          "status": "completo_jugable",
+          "what_it_does": "Arcade de esquivar obstáculos y recolectar flores en 8 direcciones con habilidad Turbo Dash.",
+          "goal": "Demostrar portabilidad web/escritorio con telemetría y servir como experiencia lúdica botánica."
+        },
+        {
+          "folder": "atelier-floral-v1",
+          "name": "Atelier Floral v1 (Vectorial)",
+          "tech": ["HTML5", "CSS", "JavaScript", "SVG", "Node.js"],
+          "status": "completo_jugable",
+          "what_it_does": "Sandbox creativo en 2 fases para armar y envolver ramos con flores vectoriales SVG.",
+          "goal": "Validar la mecánica de composición floral libre en navegador antes de usar fotografía real."
+        },
+        {
+          "folder": "atelier-floral-v2",
+          "name": "Atelier Floral v2 (Fotos Reales)",
+          "tech": ["HTML5", "CSS", "JavaScript", "Node.js"],
+          "status": "completo_jugable",
+          "what_it_does": "Armador de ramos con fotos reales, generador Inspiración Bloom, envoltorio auto-adaptativo y exportación PNG.",
+          "goal": "Herramienta interactiva de co-creación para clientes de florería."
+        },
+        {
+          "folder": "flormatch-tinder",
+          "name": "FlorMatch (Tinder Botánico)",
+          "tech": ["HTML5", "CSS", "JavaScript", "Node.js"],
+          "status": "completo_jugable",
+          "what_it_does": "Juego de swipe estilo Tinder sobre tarjetas de ramos reales para armar colección en Mi Ramo.",
+          "goal": "Gamificar la exploración de catálogo floral y capturar preferencias visuales."
+        },
+        {
+          "folder": "bloommatch-tinder",
+          "name": "BloomMatch (Tinder de Flores de Alta Gama)",
+          "tech": ["HTML5", "Tailwind CSS", "JavaScript"],
+          "status": "completo_jugable",
+          "what_it_does": "Prototipo autónomo estilo Tinder con swipe, filtros y cotizador en tiempo real por WhatsApp.",
+          "goal": "Conectar la mecánica lúdica de swipe con un flujo comercial de cotización rápida."
+        },
+        {
+          "folder": "quiz-botanico-atelier",
+          "name": "Quiz Botánico Atelier",
+          "tech": ["HTML5", "CSS", "JavaScript", "Node.js"],
+          "status": "completo_jugable",
+          "what_it_does": "Quiz de personalidad que calcula perfil cromático-botánico y recomienda un ramo de autor.",
+          "goal": "Guiar al usuario indeciso hacia una recomendación emocional personalizada."
+        },
+        {
+          "folder": "quiz-botanique-widget",
+          "name": "Atelier Botanique - Test",
+          "tech": ["HTML5", "Tailwind CSS", "JavaScript"],
+          "status": "completo_jugable",
+          "what_it_does": "Widget autónomo de 10 preguntas ciegas con motor de ponderación 70/30 y espectro cromático.",
+          "goal": "Recomendación floral sin sesgo de color directo en un archivo HTML portable."
+        }
+      ]
+    },
+    {
+      "id": "02_educativos",
+      "label": "Educativos",
+      "count": 3,
+      "games": [
+        {
+          "folder": "neurolectura-arcade-11",
+          "name": "NeuroLectura Arcade 11",
+          "tech": ["HTML5", "Tailwind CSS", "Web Speech API", "Web Audio API", "Python"],
+          "status": "completo_jugable",
+          "what_it_does": "Suite de 30 microjuegos multisensoriales en 5 pilares para entrenamiento lector con voz y telemetría CSV/JSON.",
+          "goal": "Apoyar la intervención lectora y cognitiva en niños (~11 años) con dificultades de procesamiento visual/dislexia."
+        },
+        {
+          "folder": "cyber-kernel-rpg",
+          "name": "CyberKernel: Protocolo Python",
+          "tech": ["Python", "Pygame", "SQLite", "AST Sandbox"],
+          "status": "completo_jugable",
+          "what_it_does": "Suite RPG cyberpunk con 4 modos (PyDeck, PyCombat, CyberInfiltration, AlgoDungeon) para practicar Python.",
+          "goal": "Enseñar fundamentos de Python convirtiendo sintaxis y Tracebacks en mecánicas de combate y exploración."
+        },
+        {
+          "folder": "python-data-quest",
+          "name": "Python Data Quest: The MCDN Chronicles",
+          "tech": ["Python", "CustomTkinter", "CLI", "AST Validator"],
+          "status": "prototipo_parcial",
+          "what_it_does": "RPG de Ciencia de Datos con validación AST (Mundos 1-2 completos, Mundos 3-10 en desarrollo).",
+          "goal": "Alinear la práctica de Python para Ciencia de Datos con una progresión narrativa de 10 semanas."
+        }
+      ]
+    },
+    {
+      "id": "03_antiestres",
+      "label": "Antiestrés",
+      "count": 1,
+      "games": [
+        {
+          "folder": "winnie-pooh-gift",
+          "name": "Winnie the Pooh & Sus Amigos",
+          "tech": ["Python", "Tkinter", "CustomTkinter", "Pillow", "Pygame Mixer"],
+          "status": "completo_jugable",
+          "what_it_does": "Libro de cuentos interactivo con 7 personajes, poses reactivas, 6 escenarios, 3 pistas musicales y Modo Estudio.",
+          "goal": "Ofrecer un espacio digital reconfortante para reducir el estrés y acompañar sesiones de estudio."
+        }
+      ]
+    }
+  ]
+}

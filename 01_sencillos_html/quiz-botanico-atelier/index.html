@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Botánico Atelier | ¿Qué ramo de flores refleja tu esencia?</title>
+  <meta name="description" content="Descubre la armonía botánica que traduce tu personalidad, sensibilidad y estilo en una composición floral exclusiva de autor.">
+  
+  <!-- Google Fonts: Cormorant Garamond, Playfair Display, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Ambient Luxury Background Elements -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <div class="ambient-glow glow-3"></div>
+
+  <!-- Main Container -->
+  <div class="app-wrapper">
+
+    <!-- Top Navigation / Brand Header -->
+    <header class="atelier-header">
+      <div class="brand-badge">
+        <div class="brand-monogram" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" class="crest-svg">
+            <circle cx="20" cy="20" r="18.5" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2" opacity="0.6"/>
+            <path d="M20 7c1.5 3.5 4.5 5.5 8 6-3 2-4.5 4.5-5 8-.5-3.5-2-6-5-8 3.5-.5 6.5-2.5 8-6z" fill="currentColor" opacity="0.85"/>
+            <path d="M12 24c3 0 5.5 1.5 7 4-1 2.5-3 4-6 4 1-2.5 0-5.5-1-8z" fill="currentColor" opacity="0.6"/>
+            <path d="M28 24c-3 0-5.5 1.5-7 4 1 2.5 3 4 6 4-1-2.5 0-5.5 1-8z" fill="currentColor" opacity="0.6"/>
+            <circle cx="20" cy="20" r="2.2" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="brand-titles">
+          <span class="atelier-name">ATELIER BOTANIQUE</span>
+          <span class="atelier-subtitle">Maison de Fleurs • Paris & Bogotá</span>
+        </div>
+      </div>
+      <div class="header-right-meta">
+        <span class="quiz-edition">Haute Floristerie • Collection 2026</span>
+      </div>
+    </header>
+
+    <!-- VIEW 1: WELCOME SCREEN -->
+    <section id="welcome-view" class="view active">
+      <div class="welcome-card card-luxury">
+        <div class="badge-pill">TEST DE PERSONALIDAD FLORAL</div>
+        <h1 class="hero-title">¿Qué ramo de flores refleja tu esencia?</h1>
+        <p class="hero-description">
+          Cada flor posee un lenguaje silencioso y una vibración única. A través de 10 elecciones intuitivas sobre tu estilo de vida, temperamento y estética personal, diseñaremos la receta botánica que captura tu verdadera autenticidad.
+        </p>
+
+        <div class="experience-features">
+          <div class="feature-item">
+            <span class="feat-icon">✨</span>
+            <div class="feat-text">
+              <strong>10 Preguntas Clave</strong>
+              <small>Rápido, visual y sensorial</small>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feat-icon">🌸</span>
+            <div class="feat-text">
+              <strong>Diagnóstico de Autor</strong>
+              <small>70% Dominante + 30% Acento</small>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feat-icon">📜</span>
+            <div class="feat-text">
+              <strong>Receta Botánica</strong>
+              <small>Flores, envoltura y notas exclusivas</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="welcome-action-wrap">
+          <button id="btn-start" class="btn-primary-luxury">
+            <span>Comenzar el Test</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </button>
+          <span class="time-estimate">Tiempo estimado: 2 minutos</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: QUIZ SCREEN -->
+    <section id="quiz-view" class="view">
+      <div class="quiz-container">
+        
+        <!-- Quiz Navigation & Progress Bar -->
+        <div class="quiz-meta-bar">
+          <button id="btn-prev" class="btn-ghost-nav" aria-label="Pregunta anterior">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            <span>Anterior</span>
+          </button>
+
+          <div class="progress-details">
+            <span id="question-counter" class="counter-text">Pregunta 1 de 10</span>
+            <div class="progress-track">
+              <div id="progress-fill" class="progress-fill" style="width: 10%;"></div>
+            </div>
+          </div>
+
+          <span class="current-percent" id="progress-percent">10%</span>
+        </div>
+
+        <!-- Question Card -->
+        <div class="question-card card-luxury" id="question-card">
+          <div class="question-header">
+            <span class="question-number-pill" id="question-number-pill">01</span>
+            <h2 class="question-title" id="question-text">¿Cuál es tu plan perfecto de fin de semana?</h2>
+          </div>
+
+          <!-- Options Grid -->
+          <div class="options-grid" id="options-grid">
+            <!-- Dynamically injected via JavaScript -->
+          </div>
+        </div>
+
+        <div class="quiz-footer-hint">
+          <span>Selecciona la opción que más resuene con tu estado natural.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: LOADING / REVEAL SCREEN -->
+    <section id="loading-view" class="view">
+      <div class="loading-card card-luxury">
+        <div class="botanical-loader">
+          <div class="loader-circle"></div>
+          <span class="loader-flower">🌸</span>
+        </div>
+        <h3 class="loading-title">Traduciendo tu esencia botánica...</h3>
+        <p class="loading-subtitle">Analizando armonías cromáticas, temperamento y recetas florales de autor.</p>
+      </div>
+    </section>
+
+    <!-- VIEW 4: RESULTS SCREEN -->
+    <section id="results-view" class="view">
+      <div class="results-wrapper">
+
+        <!-- Top Announcement Badge -->
+        <div class="result-header-badge">
+          <span class="result-label">COMPOSICIÓN FLORAL RECOMENDADA</span>
+          <span class="result-tagline" id="result-tagline">"La sofisticación del silencio y la elegancia sin excesos."</span>
+        </div>
+
+        <!-- Main Editorial Result Layout -->
+        <div class="result-layout">
+          
+          <!-- Column Left: Visual Bouquet Frame -->
+          <div class="result-visual-col">
+            <div class="bouquet-portrait-frame card-luxury">
+              <div class="gallery-passepartout">
+                <div class="frame-tag">PIÈCE DE COLLECTION</div>
+                <div class="image-wrapper">
+                  <img id="bouquet-img" src="./images/blanco_negro.jpg" alt="Ramo floral de autor" class="bouquet-img" loading="eager">
+                  <div class="image-overlay-glow"></div>
+                </div>
+              </div>
+              <div class="bouquet-caption">
+                <div class="cert-seal-pill">
+                  <svg class="cert-seal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v10M8 12h8"/>
+                  </svg>
+                  <span>Certifié Atelier Botanique</span>
+                </div>
+                <span class="floral-code" id="floral-code">REF-BOT-01</span>
+              </div>
+            </div>
+
+            <!-- Harmony Palette Breakdown Bar -->
+            <div class="harmony-card card-luxury">
+              <h4 class="harmony-title">Tu Espectro Cromático Interior</h4>
+              <p class="harmony-desc">Proporción de tus respuestas a lo largo del cuestionario:</p>
+              
+              <div class="spectrum-bar" id="spectrum-bar">
+                <!-- Dynamically colored segments -->
+              </div>
+
+              <div class="spectrum-legend" id="spectrum-legend">
+                <!-- Legend chips -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Column Right: Diagnosis, Recipe & Actions -->
+          <div class="result-info-col">
+            
+            <div class="bouquet-main-card card-luxury">
+              <div class="essence-badges-row">
+                <span class="pill-badge pill-dominant" id="dominant-pill">70% Dominante: Blanco</span>
+                <span class="pill-badge pill-accent" id="accent-pill">30% Acento: Negro</span>
+              </div>
+
+              <h2 class="bouquet-title" id="bouquet-name">Ramo "Minimalismo Editorial"</h2>
+
+              <!-- Personality Analysis -->
+              <div class="diagnosis-block">
+                <h4 class="section-micro-title">DIAGNÓSTICO DE TU ESENCIA</h4>
+                <p class="diagnosis-text" id="diagnosis-text">
+                  Cargando análisis de personalidad...
+                </p>
+              </div>
+
+              <div class="divider-line"></div>
+
+              <!-- Author's Recipe Card -->
+              <div class="recipe-block">
+                <h4 class="section-micro-title">RECETA FLORAL DE AUTOR</h4>
+                
+                <div class="recipe-grid">
+                  <div class="recipe-item">
+                    <div class="recipe-item-header">
+                      <span class="recipe-bullet dominant-bullet"></span>
+                      <strong>Flores Base Dominantes (70%)</strong>
+                    </div>
+                    <p id="recipe-base" class="recipe-detail"></p>
+                  </div>
+
+                  <div class="recipe-item">
+                    <div class="recipe-item-header">
+                      <span class="recipe-bullet accent-bullet"></span>
+                      <strong>Flores de Acento (30%)</strong>
+                    </div>
+                    <p id="recipe-accent" class="recipe-detail"></p>
+                  </div>
+
+                  <div class="recipe-item full-width">
+                    <div class="recipe-item-header">
+                      <span class="recipe-bullet wrap-bullet">🎀</span>
+                      <strong>Envoltura y Presentación de Colección</strong>
+                    </div>
+                    <p id="recipe-wrap" class="recipe-detail"></p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Florist Note -->
+              <div class="florist-note">
+                <span class="quote-mark">“</span>
+                <p id="florist-quote">Este arreglo está concebido para dialogar con tu ritmo de vida y llenar tu espacio de armonía duradera.</p>
+              </div>
+
+              <!-- Actions Area -->
+              <div class="result-actions">
+                <a id="btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-luxury">
+                  <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.2 8.2 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24-1.42 0-2.82-.37-4.06-1.08l-.29-.17-3.02.79.81-2.95-.19-.3A8.19 8.19 0 0 1 3.8 11.91c0-4.54 3.7-8.24 8.25-8.24zm4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.07-.39-2.03-1.25-.75-.67-1.26-1.5-1.41-1.75-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.78 2.72 4.31 3.81.6.26 1.07.42 1.44.53.61.2 1.16.17 1.6.11.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.3z"/>
+                  </svg>
+                  <span>Pedir este ramo por WhatsApp</span>
+                </a>
+
+                <div class="secondary-actions">
+                  <button id="btn-share" class="btn-secondary-action">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="18" cy="5" r="3"></circle>
+                      <circle cx="6" cy="12" r="3"></circle>
+                      <circle cx="18" cy="19" r="3"></circle>
+                      <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                      <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                    </svg>
+                    <span>Compartir resultado</span>
+                  </button>
+
+                  <button id="btn-restart" class="btn-secondary-action">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M23 4v6h-6"></path>
+                      <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                    </svg>
+                    <span>Repetir el test</span>
+                  </button>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Global Toast Notification -->
+    <div id="toast" class="toast-message" role="alert" aria-live="polite"></div>
+
+    <!-- Atelier Footer -->
+    <footer class="atelier-footer">
+      <p>© 2026 Atelier Botanique • Composiciones Florales de Alta Gama • Diseñado con sensibilidad artesanal.</p>
+    </footer>
+
+  </div>
+
+  <script src="images-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
