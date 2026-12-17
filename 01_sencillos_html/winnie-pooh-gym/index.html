@@ -87,6 +87,10 @@
       class="btn-storybook tab-inactive font-bold text-xs sm:text-sm px-4 py-2 rounded-2xl border-2 border-bark">
       4. Mensaje
     </button>
+    <button onclick="showGuide()"
+      class="btn-storybook bg-amber-200 hover:bg-amber-300 text-bark font-bold text-xs sm:text-sm px-4 py-2 rounded-2xl border-2 border-bark">
+      📖 Guía
+    </button>
   </nav>
 
   <!-- CONTENEDOR PRINCIPAL -->
@@ -406,7 +410,7 @@
     <div class="bg-cream border-4 border-bark rounded-3xl p-6 max-w-sm w-full text-center shadow-2xl">
       <div id="modalEmoji" class="text-5xl mb-2">🎉</div>
       <h2 id="modalTitle" class="text-2xl font-bold text-bark mb-2">¡Resultado!</h2>
-      <p id="modalText" class="text-barkLight text-sm mb-5"></p>
+      <p id="modalText" class="text-barkLight text-sm mb-5 whitespace-pre-line text-left"></p>
       <button onclick="closeModal()" class="btn-storybook bg-honey hover:bg-honeyDark text-bark font-bold px-8 py-2.5 rounded-2xl border-2 border-bark">
         ¡Continuar!
       </button>
@@ -453,6 +457,16 @@
 
     function closeModal() {
       document.getElementById('resultModal').classList.add('hidden');
+    }
+
+    function showGuide() {
+      showModal(
+        '📖',
+        'Guía Rápida',
+        '1. Día de Volumen: Muévete con ⬅️ ➡️ (A/D) o arrastra sobre la pantalla. Atrapa comida/ejercicio hasta llegar a 1000 kg y evita los vicios.\n\n' +
+        '2. Hip Thrust PR: Ajusta los discos y pulsa ¡EMPUJAR! o Espacio seguido para completar 5 reps en 25s. La miel da fuerza x2, pero ¡cuidado con la diabetes!\n\n' +
+        '3. Modo Snake / Arena: Muévete con WASD/Flechas y usa Espacio para DASH. Pollo y hamburguesas te dan velocidad; dulces y miel te engordan.'
+      );
     }
 
     // Dibuja a Winnie Pooh con barriga (fatness) y brazos/abdominales (muscle)
@@ -753,7 +767,7 @@
       requestAnimationFrame(game1Loop);
     }
 
-    // Controles táctiles Juego 1
+    // Controles táctiles y puntero Juego 1
     const g1BtnLeft = document.getElementById('g1BtnLeft');
     const g1BtnRight = document.getElementById('g1BtnRight');
     ['touchstart', 'mousedown'].forEach(ev => {
@@ -764,6 +778,15 @@
       g1BtnLeft.addEventListener(ev, () => keys1.left = false);
       g1BtnRight.addEventListener(ev, () => keys1.right = false);
     });
+    function movePooh1ToClientX(clientX) {
+      if (!g1Running) return;
+      const rect = canvas.getBoundingClientRect();
+      const targetX = ((clientX - rect.left) / rect.width) * canvas.width;
+      pooh1.facing = targetX >= pooh1.x ? 1 : -1;
+      pooh1.x = Math.max(30, Math.min(canvas.width - 30, targetX));
+    }
+    canvas.addEventListener('pointerdown', e => movePooh1ToClientX(e.clientX));
+    canvas.addEventListener('pointermove', e => { if (e.buttons > 0) movePooh1ToClientX(e.clientX); });
 
     // =====================================================================
     // JUEGO 2: HIP THRUST PR CHALLENGE (PERSPECTIVA FRONTAL)
@@ -898,7 +921,7 @@
       htGravityInterval = setInterval(() => {
         if (!g2Running) return;
         const diff = getDiffMultiplier('g2Difficulty');
-        const gravityPull = (1.6 + htPlatesPerSide * 1.15) * diff;
+        const gravityPull = (0.85 + htPlatesPerSide * 0.55) * diff;
         if (htHeight > 0) {
           htHeight = Math.max(0, htHeight - gravityPull);
           updateG2HUD();
@@ -907,11 +930,11 @@
     }
 
     function doHipThrust() {
-      if (!g2Running) return;
+      if (!g2Running) startGame2();
       const diff = getDiffMultiplier('g2Difficulty');
       const honeyBoost = g2HoneyTimeLeft > 0 ? 2 : 1;
       const diabetesPenalty = g2DiabetesTimeLeft > 0 ? 0.35 : 1;
-      const pushPower = Math.max(4, ((22 - htPlatesPerSide * 1.8) / diff) * honeyBoost * diabetesPenalty);
+      const pushPower = Math.max(7, ((25 - htPlatesPerSide * 1.6) / diff) * honeyBoost * diabetesPenalty);
       htHeight = Math.min(100, htHeight + pushPower);
       if (htHeight >= 100) {
         htReps++;
